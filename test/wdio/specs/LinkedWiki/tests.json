@@ -441,7 +441,7 @@
       "id": "a96a7568-858d-4167-b111-d57c21934f24",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[16]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[16]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }]
@@ -502,7 +502,7 @@
       "id": "414de01e-85e9-4ca3-b7c0-45fefea2ee62",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[6]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[6]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }]
@@ -563,10 +563,10 @@
       "id": "6f1a15fe-8932-4273-bb20-a4d67e5cf1ba",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[6]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[6]/td[contains(.,'Duration of query')]",
       "targets": [
         ["css=tr:nth-child(6) > td", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr[6]/td", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[6]/td", "xpath:idRelative"],
         ["xpath=//tr[6]/td", "xpath:position"]
       ],
       "value": "30000"
@@ -631,7 +631,7 @@
       "target": "css=pre",
       "targets": [
         ["css=pre", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/pre", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/pre", "xpath:idRelative"],
         ["xpath=//pre", "xpath:position"],
         ["xpath=//pre[contains(.,'The configuration of http://unknown.org is not found in the file LinkedWiki/extension.json or in the localsettings.')]", "xpath:innerText"]
       ],
@@ -694,11 +694,11 @@
       "id": "e1805e96-eb24-4c46-8773-538c86695d0b",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/pre[contains(.,'where { <http://')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/pre[contains(.,'where { <http://')]",
       "targets": [
         ["css=pre", "css"],
         ["css=pre", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/pre", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/pre", "xpath:idRelative"],
         ["xpath=//pre", "xpath:position"]
       ],
       "value": "30000"
@@ -760,11 +760,11 @@
       "id": "4605a36b-90b3-4f70-8670-3e8b9a21d044",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/pre[contains(.,'where { <http://')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/pre[contains(.,'where { <http://')]",
       "targets": [
         ["css=pre", "css"],
         ["css=pre", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/pre", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/pre", "xpath:idRelative"],
         ["xpath=//pre", "xpath:position"]
       ],
       "value": "30000"
@@ -826,11 +826,11 @@
       "id": "2adbd9e7-6171-4d7e-bcbc-be52e12e04bc",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/pre[contains(.,'where { <http://')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/pre[contains(.,'where { <http://')]",
       "targets": [
         ["css=pre", "css"],
         ["css=pre", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/pre", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/pre", "xpath:idRelative"],
         ["xpath=//pre", "xpath:position"]
       ],
       "value": "30000"
@@ -892,18 +892,18 @@
       "id": "099f257d-d5e0-4fe1-9055-1ab73d8eb7e7",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table",
       "targets": [],
       "value": "30000"
     }, {
       "id": "593b4b5d-780e-42d7-979c-b15a31481877",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th",
       "targets": [
         ["css=th.headerSort", "css"],
         ["css=.headerSort:nth-child(1)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/thead/tr/th", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th", "xpath:idRelative"],
         ["xpath=//th", "xpath:position"]
       ],
       "value": "name1"
@@ -911,10 +911,10 @@
       "id": "5d64312d-ba02-4dc0-ac43-2b05b94714ad",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[2]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[2]",
       "targets": [
         ["css=.headerSort:nth-child(2)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[2]", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[2]", "xpath:idRelative"],
         ["xpath=//th[2]", "xpath:position"]
       ],
       "value": "name2"
@@ -922,10 +922,10 @@
       "id": "d7e845b4-f19a-4a05-aee7-6ba87860a322",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[3]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[3]",
       "targets": [
         ["css=.headerSort:nth-child(3)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[3]", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[3]", "xpath:idRelative"],
         ["xpath=//th[3]", "xpath:position"]
       ],
       "value": "name3"
@@ -987,18 +987,18 @@
       "id": "8e1d9ec5-9f7b-411a-a498-e51d97f73296",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table",
       "targets": [],
       "value": "30000"
     }, {
       "id": "b4b338a4-914c-4638-9aa6-ba63ba80530f",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th",
       "targets": [
         ["css=th.headerSort", "css"],
         ["css=.headerSort:nth-child(1)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/thead/tr/th", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th", "xpath:idRelative"],
         ["xpath=//th", "xpath:position"]
       ],
       "value": "name1"
@@ -1006,14 +1006,14 @@
       "id": "7296fc5b-e9a8-4a66-ba61-981ac731753b",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[2]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[2]",
       "targets": [],
       "value": "name2"
     }, {
       "id": "01137e48-3145-4b53-8c39-8448ac04ccfb",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[3]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[3]",
       "targets": [],
       "value": "name3"
     }]
@@ -1074,28 +1074,28 @@
       "id": "a1667270-7202-45a7-a6b1-7ac062eb8e99",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table",
       "targets": [],
       "value": "30000"
     }, {
       "id": "4b4e4b5b-803c-40c0-9335-665bfaa131b9",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[1]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[1]",
       "targets": [],
       "value": "name1"
     }, {
       "id": "1da858c7-0715-480f-947d-93af9fd01bd5",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[2]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[2]",
       "targets": [],
       "value": "name2"
     }, {
       "id": "74a2e881-dc45-453d-8c84-29e583dac0b7",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[3]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[3]",
       "targets": [],
       "value": "name3"
     }]
@@ -1156,28 +1156,28 @@
       "id": "8dfa4587-82d8-43d6-875c-ea84319ed765",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table",
       "targets": [],
       "value": "30000"
     }, {
       "id": "b020b6bd-52f8-4a1a-a37a-e0010de43f2b",
       "comment": "",
       "command": "//verify not text",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th",
       "targets": [],
       "value": ""
     }, {
       "id": "0965b0f4-e1fd-4a67-803f-6ebc5e9f3a05",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[2]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[2]",
       "targets": [],
       "value": "name2"
     }, {
       "id": "cf1492e6-2a32-4d8d-9063-0f23546e3d59",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[3]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[3]",
       "targets": [],
       "value": "name3"
     }]
@@ -1238,28 +1238,28 @@
       "id": "e718db10-1968-4b12-9976-b5f3d23d5b7c",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table",
       "targets": [],
       "value": "30000"
     }, {
       "id": "641ede57-e5f3-47a8-a540-a3e9414133ac",
       "comment": "",
       "command": "//verifyNotText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th",
       "targets": [],
       "value": ""
     }, {
       "id": "18009267-194a-4b13-98f1-6b0856e1352c",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[2]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[2]",
       "targets": [],
       "value": "name2"
     }, {
       "id": "41241e1d-18b4-42be-9b54-5cb335bc1e90",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[3]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[3]",
       "targets": [],
       "value": "name3"
     }]
@@ -1320,28 +1320,28 @@
       "id": "079cfb02-f03f-45b9-a3d0-7eae7c97c1e4",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table",
       "targets": [],
       "value": "30000"
     }, {
       "id": "dc932cc1-a652-4950-a2db-6bc510c7a1e4",
       "comment": "",
       "command": "//verifyNotText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th",
       "targets": [],
       "value": ""
     }, {
       "id": "adfba519-78c9-4776-b409-52bf4ffd1747",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[2]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[2]",
       "targets": [],
       "value": "name2"
     }, {
       "id": "f21e7755-9b1f-40a3-b70d-45e19a7e233d",
       "comment": "",
       "command": "verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[3]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[3]",
       "targets": [],
       "value": "name3"
     }]
@@ -1402,7 +1402,7 @@
       "id": "d49ba7aa-8178-46cc-9e45-9aa5bfd28cfb",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table",
       "targets": [],
       "value": "30000"
     }, {
@@ -1423,7 +1423,7 @@
       "id": "6ae3bdf8-1989-4806-9d42-a3f81e9118e1",
       "comment": "",
       "command": "//verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[5]/td",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[5]/td",
       "targets": [],
       "value": "Template:Test2"
     }]
@@ -1484,7 +1484,7 @@
       "id": "90787924-1f37-4669-859f-2c6b06b9b0c9",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table",
       "targets": [],
       "value": "30000"
     }, {
@@ -1505,7 +1505,7 @@
       "id": "4fdbea5c-ef38-4b08-a385-c35bf8fb7dde",
       "comment": "",
       "command": "//verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[5]/td",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[5]/td",
       "targets": [],
       "value": "Template:Test2"
     }]
@@ -1566,7 +1566,7 @@
       "id": "d82d353c-4e05-452e-85bf-7fd4352a397d",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table",
       "targets": [],
       "value": "30000"
     }, {
@@ -1587,7 +1587,7 @@
       "id": "db26d9dc-7fa5-4667-a034-4d06a02952a5",
       "comment": "",
       "command": "//verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[5]/td",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[5]/td",
       "targets": [],
       "value": "Template:Test2"
     }]
@@ -1669,7 +1669,7 @@
       "id": "56facd25-c1b6-42ac-95c9-5a4e978ba0b7",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table",
       "targets": [],
       "value": "30000"
     }, {
@@ -1683,14 +1683,14 @@
       "id": "c199e9e2-936c-4b07-854a-0dd62b6b37e3",
       "comment": "",
       "command": "//verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[5]/td",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[5]/td",
       "targets": [],
       "value": "Template:Test3"
     }, {
       "id": "6d7d7772-cf9a-4922-b3f7-479adadb4885",
       "comment": "",
       "command": "//verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[5]/td[2]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[5]/td[2]",
       "targets": [],
       "value": "Template:Test4"
     }]
@@ -1772,21 +1772,21 @@
       "id": "0bc0823d-d297-494e-a2ba-53859068afdf",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table",
       "targets": [],
       "value": "30000"
     }, {
       "id": "8227376c-79d5-4f37-a54b-e6bf0fcbd567",
       "comment": "",
       "command": "//verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[5]/td",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[5]/td",
       "targets": [],
       "value": "Template:Test3"
     }, {
       "id": "8596fef3-6542-4164-85b1-6920402763a3",
       "comment": "",
       "command": "//verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[5]/td[2]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[5]/td[2]",
       "targets": [],
       "value": "Template:Test4"
     }]
@@ -1868,21 +1868,21 @@
       "id": "2fc22193-1fd9-494a-b1e2-63e321dcf272",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table",
       "targets": [],
       "value": "30000"
     }, {
       "id": "b8eb6997-4a56-4c92-9750-5f43ba2a2d06",
       "comment": "",
       "command": "//verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[5]/td",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[5]/td",
       "targets": [],
       "value": "Template:Test3"
     }, {
       "id": "0d11d035-f92b-4178-9f1a-2c94bfbeea0b",
       "comment": "",
       "command": "//verifyText",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[5]/td[2]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[5]/td[2]",
       "targets": [],
       "value": "Template:Test4"
     }]
@@ -1943,11 +1943,11 @@
       "id": "7d8a823a-703d-47e8-bafe-6b086d4af5ac",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/pre[contains(.,'INPUT WIKI:')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/pre[contains(.,'INPUT WIKI:')]",
       "targets": [
         ["css=pre", "css"],
         ["css=pre", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/pre", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/pre", "xpath:idRelative"],
         ["xpath=//pre", "xpath:position"]
       ],
       "value": "30000"
@@ -2009,11 +2009,11 @@
       "id": "619585cc-f211-4386-8a2c-7e36d835250a",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/pre[contains(.,'INPUT WIKI:')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/pre[contains(.,'INPUT WIKI:')]",
       "targets": [
         ["css=pre", "css"],
         ["css=pre", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/pre", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/pre", "xpath:idRelative"],
         ["xpath=//pre", "xpath:position"]
       ],
       "value": "30000"
@@ -2075,7 +2075,7 @@
       "id": "f9a0be4f-b7f1-428c-80d6-eb7b487959a5",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/pre[contains(.,'INPUT WIKI:')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/pre[contains(.,'INPUT WIKI:')]",
       "targets": [],
       "value": "30000"
     }]
@@ -2332,11 +2332,11 @@
       "id": "842a0370-f97f-4fc0-ad12-19ffa424f6eb",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/p[contains(.,'||')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/p[contains(.,'||')]",
       "targets": [
         ["css=p", "css"],
         ["css=p:nth-child(1)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/p", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/p", "xpath:idRelative"],
         ["xpath=//p", "xpath:position"]
       ],
       "value": "30000"
@@ -2398,7 +2398,7 @@
       "id": "eee41a56-f0cf-43fb-a2ff-23e75498c77e",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/p[contains(.,'||')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/p[contains(.,'||')]",
       "targets": [],
       "value": "30000"
     }]
@@ -2459,7 +2459,7 @@
       "id": "6d17649c-8378-4e55-8c32-106527201a94",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/p[contains(.,'||')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/p[contains(.,'||')]",
       "targets": [],
       "value": "30000"
     }]
@@ -2823,11 +2823,11 @@
       "id": "a2612e11-b54b-4d9e-9e92-869a4828fdf2",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/pre[contains(.,'TEST')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/pre[contains(.,'TEST')]",
       "targets": [
         ["css=pre", "css"],
         ["css=pre", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/pre", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/pre", "xpath:idRelative"],
         ["xpath=//pre", "xpath:position"]
       ],
       "value": "60000"
@@ -2835,11 +2835,11 @@
       "id": "88bd7907-1737-4072-b9c8-69b18b46772a",
       "comment": "",
       "command": "verifyElementNotPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/pre[contains(.,'KO')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/pre[contains(.,'KO')]",
       "targets": [
         ["css=pre", "css"],
         ["css=pre", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/pre", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/pre", "xpath:idRelative"],
         ["xpath=//pre", "xpath:position"]
       ],
       "value": ""
@@ -2956,11 +2956,11 @@
       "id": "7f457c33-1424-470f-bdc4-541074dfbe5a",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/pre[contains(.,'TEST')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/pre[contains(.,'TEST')]",
       "targets": [
         ["css=pre", "css"],
         ["css=pre", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/pre", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/pre", "xpath:idRelative"],
         ["xpath=//pre", "xpath:position"]
       ],
       "value": "60000"
@@ -2968,11 +2968,11 @@
       "id": "09158940-3eb1-4085-995c-18a173be881c",
       "comment": "",
       "command": "verifyElementNotPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/pre[contains(.,'KO')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/pre[contains(.,'KO')]",
       "targets": [
         ["css=pre", "css"],
         ["css=pre", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/pre", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/pre", "xpath:idRelative"],
         ["xpath=//pre", "xpath:position"]
       ],
       "value": ""
@@ -3103,11 +3103,11 @@
       "id": "5a87faaa-560a-455b-9222-7eaf9f3196b7",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/pre[contains(.,'TEST')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/pre[contains(.,'TEST')]",
       "targets": [
         ["css=pre", "css"],
         ["css=pre", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/pre", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/pre", "xpath:idRelative"],
         ["xpath=//pre", "xpath:position"]
       ],
       "value": "60000"
@@ -3115,11 +3115,11 @@
       "id": "45252117-7136-484c-8d37-cd7ec056b617",
       "comment": "",
       "command": "verifyElementNotPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/pre[contains(.,'KO')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/pre[contains(.,'KO')]",
       "targets": [
         ["css=pre", "css"],
         ["css=pre", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/pre", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/pre", "xpath:idRelative"],
         ["xpath=//pre", "xpath:position"]
       ],
       "value": ""
@@ -3613,7 +3613,7 @@
       "id": "6cf5dabd-edb7-46cd-b705-48d025e7185b",
       "comment": "Check query in page : EMPTY",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[1]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[1]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }, {
@@ -3699,7 +3699,7 @@
       "id": "c9310397-e099-4f61-ac12-eb051465530a",
       "comment": "Check query finish",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[2]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[2]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }]
@@ -3794,7 +3794,7 @@
       "id": "38297d1b-21af-4f92-9b0a-a938ef6b0249",
       "comment": "check table 1 triple",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[2]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[2]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }, {
@@ -3904,21 +3904,21 @@
       "id": "b3691ef5-c597-4e9d-ae59-37204b346938",
       "comment": "Check 1 triple with PAGEIRI",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table[2]/tbody/tr[2]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table[2]/tbody/tr[2]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }, {
       "id": "7bca4fa9-449a-44c7-9fec-f7b5be433d06",
       "comment": "Check 0 triple with the old title",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table[3]/tbody/tr[1]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table[3]/tbody/tr[1]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }, {
       "id": "ec1f3ed5-12ec-44db-a197-512864c715e2",
       "comment": "Check 1 triple with the new title",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table[4]/tbody/tr[2]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table[4]/tbody/tr[2]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }, {
@@ -3930,7 +3930,7 @@
         ["linkText=Refresh", "linkText"],
         ["css=.wikitable:nth-child(3) tr:nth-child(2) a:nth-child(1)", "css:finder"],
         ["xpath=//a[contains(text(),'Refresh')]", "xpath:link"],
-        ["xpath=//div[@id='mw-content-text']/div/table[2]/tbody/tr[2]/td/a", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table[2]/tbody/tr[2]/td/a", "xpath:idRelative"],
         ["xpath=//a[contains(@href, '/w/index.php?title=Test33_page&action=purge')]", "xpath:href"],
         ["xpath=//tr[2]/td/a", "xpath:position"],
         ["xpath=//a[contains(.,'Refresh')]", "xpath:innerText"]
@@ -4849,7 +4849,7 @@
       "id": "06f9c373-9bd5-4ee5-b773-1d2856d040b8",
       "comment": "// detect error Error: Rapper detected an error in this RDF page : syntax error at 'p'",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/div[contains(.,'syntax error at')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/div[contains(.,'syntax error at')]",
       "targets": [],
       "value": "30000"
     }, {
@@ -4870,7 +4870,7 @@
       "id": "34f80136-a448-4632-903c-e436d1dbaf87",
       "comment": "// Detect there is not error",
       "command": "verifyElementNotPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/div[contains(.,'syntax error at')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/div[contains(.,'syntax error at')]",
       "targets": [],
       "value": "30000"
     }, {
@@ -4993,11 +4993,11 @@
       "id": "d792be6e-d3a9-4c40-a772-e563352602fb",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/pre[contains(.,'TEST')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/pre[contains(.,'TEST')]",
       "targets": [
         ["css=pre", "css"],
         ["css=pre", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/pre", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/pre", "xpath:idRelative"],
         ["xpath=//pre", "xpath:position"]
       ],
       "value": "60000"
@@ -5005,11 +5005,11 @@
       "id": "39858e23-7403-4f18-8d7d-86cfacd48bd2",
       "comment": "",
       "command": "verifyElementNotPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/pre[contains(.,'KO')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/pre[contains(.,'KO')]",
       "targets": [
         ["css=pre", "css"],
         ["css=pre", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/pre", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/pre", "xpath:idRelative"],
         ["xpath=//pre", "xpath:position"]
       ],
       "value": ""
@@ -5077,21 +5077,21 @@
       "id": "87b6c6dd-6ef6-4ce8-a549-c2b880c93e8f",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[16]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[16]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }, {
       "id": "fe2ca3a4-9f75-4fdf-afd5-0a07ab759c8c",
       "comment": "",
       "command": "waitForElementNotVisible",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[15]/td",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[15]/td",
       "targets": [],
       "value": "1"
     }, {
       "id": "5d946cec-84b4-4181-b0b6-c21b6be6508a",
       "comment": "",
       "command": "waitForElementVisible",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[5]/td",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[5]/td",
       "targets": [],
       "value": "1"
     }, {
@@ -5266,7 +5266,7 @@
       "target": "xpath=//table[2]/tbody/tr/td[2]",
       "targets": [
         ["css=.wikitable:nth-child(3) td:nth-child(2)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table[2]/tbody/tr/td[2]", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table[2]/tbody/tr/td[2]", "xpath:idRelative"],
         ["xpath=//table[2]/tbody/tr/td[2]", "xpath:position"],
         ["xpath=//td[contains(.,'test40_main')]", "xpath:innerText"]
       ],
@@ -5278,7 +5278,7 @@
       "target": "xpath=//table[1]//td[2]",
       "targets": [
         ["css=.wikitable:nth-child(1) td:nth-child(2)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr/td[2]", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr/td[2]", "xpath:idRelative"],
         ["xpath=//td[2]", "xpath:position"],
         ["xpath=//td[contains(.,'test40_data')]", "xpath:innerText"]
       ],
@@ -5448,7 +5448,7 @@
       "target": "xpath=//table[2]/tbody/tr/td[2]",
       "targets": [
         ["css=.wikitable:nth-child(3) td:nth-child(2)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table[2]/tbody/tr/td[2]", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table[2]/tbody/tr/td[2]", "xpath:idRelative"],
         ["xpath=//table[2]/tbody/tr/td[2]", "xpath:position"],
         ["xpath=//td[contains(.,'test40_main')]", "xpath:innerText"]
       ],
@@ -5460,7 +5460,7 @@
       "target": "xpath=//table[1]//td[2]",
       "targets": [
         ["css=.wikitable:nth-child(1) td:nth-child(2)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr/td[2]", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr/td[2]", "xpath:idRelative"],
         ["xpath=//td[2]", "xpath:position"],
         ["xpath=//td[contains(.,'test40_data')]", "xpath:innerText"]
       ],
@@ -5586,7 +5586,7 @@
       "id": "ae8129c3-83b2-4882-ae79-57a687d414a8",
       "comment": "",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table",
       "targets": [],
       "value": "30000"
     }, {

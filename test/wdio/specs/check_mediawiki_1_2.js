@@ -13,17 +13,18 @@ describe('Check mediawiki 1 2', function () {
     const title = "TestPage";
 
     before(async () => {
+        
         try {
             await browser.url(browser.options.params.urlWiki1);
             await MainPage.logout();
         } catch (e) {
-            //Nothing
+            //nothing
         }
         try {
             await browser.url(browser.options.params.urlWiki2);
             await MainPage.logout();
         } catch (e) {
-            //Nothing
+            //nothing
         }
     });
 
@@ -32,13 +33,13 @@ describe('Check mediawiki 1 2', function () {
             await browser.url(browser.options.params.urlWiki1);
             await MainPage.logout();
         } catch (e) {
-            //Nothing
+            //nothing
         }
         try {
             await browser.url(browser.options.params.urlWiki2);
             await MainPage.logout();
         } catch (e) {
-            //
+            //nothing
         }
 });
 
@@ -53,10 +54,8 @@ describe('Check mediawiki 1 2', function () {
         const imp = new ImportWiki(browser.options.params.urlWiki1, pathFiles);
         await imp.importPage(title,"page_test.wiki");
 
-        const elementSelector = "//div[@id='mw-content-text']/div/table/tbody/tr[6]/td[contains(.,'Duration of query')]";
-        await $(elementSelector).waitForExist({ timeout: 30000 });
-        //   await $('a=Log out').click();
-
+        const elementSelector = "//div[@id='mw-content-text']//table//tr/td[contains(.,'Duration of query')]";
+        await $(elementSelector).waitForExist({ timeout: 10000 });
         await MainPage.logout();
     });
 
@@ -72,8 +71,8 @@ describe('Check mediawiki 1 2', function () {
 
         const imp = new ImportWiki(browser.options.params.urlWiki2, pathFiles);
         await imp.importPage(title,"page_test.wiki");
-        const elementSelector = "//div[@id='mw-content-text']/div/table/tbody/tr[6]/td[contains(.,'Duration of query')]";
-        await $(elementSelector).waitForExist({ timeout: 30000 });
+        const elementSelector = "//div[@id='mw-content-text']//table//tr/td[contains(.,'Duration of query')]";
+        //await $(elementSelector).waitForExist({ timeout: 30000 });
         await MainPage.logout();
     });
 

@@ -28,7 +28,6 @@ echo "Deploy Mediawiki extensions in the path:"
 pwd
 
 git clone --depth 1 -b $1  https://gerrit.wikimedia.org/r/mediawiki/extensions/CiteThisPage.git
-git clone --depth 1 -b $1  https://gerrit.wikimedia.org/r/mediawiki/extensions/Interwiki.git
 git clone --depth 1 -b $1  https://gerrit.wikimedia.org/r/mediawiki/extensions/Nuke.git
 git clone --depth 1 -b $1  https://gerrit.wikimedia.org/r/mediawiki/extensions/Renameuser.git
 git clone --depth 1 -b $1  https://gerrit.wikimedia.org/r/mediawiki/extensions/ImageMap.git
@@ -40,7 +39,7 @@ git clone --depth 1 -b $1  https://gerrit.wikimedia.org/r/mediawiki/extensions/P
 git clone --depth 1 -b $1  https://gerrit.wikimedia.org/r/mediawiki/extensions/ConfirmEdit.git
 git clone --depth 1 -b $1  https://gerrit.wikimedia.org/r/mediawiki/extensions/SpamBlacklist.git
 git clone --depth 1 -b $1  https://gerrit.wikimedia.org/r/mediawiki/extensions/TitleBlacklist.git
-git clone --depth 1 -b $1  https://gerrit.wikimedia.org/r/mediawiki/extensions/CodeEditor.git
+git clone --depth 1 -b $1  https://gerrit.wikimedia.org/r/mediawiki/extensions/CodeMirror.git
 git clone --depth 1 -b $1  https://gerrit.wikimedia.org/r/mediawiki/extensions/Gadgets.git
 git clone --depth 1 -b $1  https://gerrit.wikimedia.org/r/mediawiki/extensions/WikiEditor.git
 git clone --depth 1 -b $1  https://gerrit.wikimedia.org/r/mediawiki/extensions/Cite.git
@@ -59,7 +58,6 @@ git clone --depth 1 https://gerrit.wikimedia.org/r/mediawiki/extensions/LinkedWi
 # cd LinkedWiki
 # git review -d XXXXXX
 # cd ..
-git clone --depth 1 https://github.com/BorderCloud/NamespaceData.git
 git clone --depth 1 https://gerrit.wikimedia.org/r/mediawiki/extensions/PushAll.git
 
 for D in `find . -maxdepth 1 -type d `

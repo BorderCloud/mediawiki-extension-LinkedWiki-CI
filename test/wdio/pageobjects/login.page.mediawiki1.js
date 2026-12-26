@@ -22,6 +22,7 @@ class LoginPageMediawiki1 {
         await this.usernameInput.setValue(username);
         await this.passwordInput.setValue(password);
         await this.loginBtn.click();
+        await browser.pause(3000);
     }
 }
 

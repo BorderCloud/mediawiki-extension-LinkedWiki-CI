@@ -1,36 +1,49 @@
-FROM rockylinux:8
-ENV container docker
+FROM rockylinux:10
+ENV container=docker
 
 LABEL maintainer="Karima Rafes <karima.rafes@gmail.com>"
 
 LABEL description="Image docker for rockylinux with Virtuoso7"
 
 #update the server
-RUN yum -y update; yum clean all;
+RUN dnf -y update; dnf clean all;
 
+STOPSIGNAL SIGRTMIN+3
 
-RUN  yum -y install epel-release \
-    && yum -y install yum-utils \
-    && yum-config-manager --enable powertools  \
-    && yum install langpacks-en langpacks-fr glibc-all-langpacks -y \
-    && yum -y groupinstall "Development Tools" \
-	&& yum install -y gcc  autoconf automake libtool \
-               flex bison gperf gawk m4 make \
-               openssl openssl-devel readline-devel wget \
-               libxml2-devel libuuid-devel uuid-devel \
-               ImageMagick ImageMagick-devel openldap-devel \
-                net-tools git \
-               make  mailx \
-               gperf \
-	&& rm -rf /var/cache/yum/* \
-	&& yum clean all
+RUN dnf -y install systemd \
+    && dnf clean all \
+    && rm -rf /var/cache/dnf/* \
+    && find /lib/systemd/system/sysinit.target.wants/ \
+            /lib/systemd/system/multi-user.target.wants/ \
+            /lib/systemd/system/local-fs.target.wants/ \
+            /lib/systemd/system/sockets.target.wants/*udev* \
+            /lib/systemd/system/sockets.target.wants/*initctl* \
+            /lib/systemd/system/basic.target.wants/ \
+            /lib/systemd/system/anaconda.target.wants/ \
+            /etc/systemd/system/*.wants/* \
+            -type l -exec rm -f {} + 2>/dev/null || true
 
-#build virtuoso
+VOLUME [ "/sys/fs/cgroup" ]
+
+RUN dnf -y install epel-release dnf-plugins-core \
+    && dnf config-manager --set-enabled crb \
+    && dnf -y install \
+        langpacks-en langpacks-fr glibc-all-langpacks \
+        "@Development Tools" \
+		gcc  autoconf automake libtool flex bison gperf gawk m4 make \
+		openssl openssl-devel readline-devel wget \
+        libxml2-devel libuuid-devel uuid-devel \
+        ImageMagick ImageMagick-devel openldap-devel \
+        net-tools git mailx iproute which \
+    && dnf clean all \
+    && rm -rf /var/cache/dnf/*
+
+# #build virtuoso
 RUN  git clone --depth 1 -b stable/7 https://github.com/openlink/virtuoso-opensource.git \
     && cd virtuoso-opensource \
     && export CFLAGS="-O2 -m64" \
     && ./autogen.sh \
-    && ./configure --prefix=/usr/local/virtuoso \
+    && ./configure --enable-maintainer-mode --prefix=/usr/local/virtuoso \
             --enable-ods-vad \
             --with-readline \
             && make \
@@ -109,24 +122,23 @@ RUN virtuoso-t -c /data/virtuoso.ini +wait \
 
 EXPOSE 8890
 
-RUN yum install -y yum-utils automake autoconf libtool ncurses-devel libxslt groff pcre-devel pkgconfig \
-                    python3 python3-pip \
-    && pip3 install docutils \
-    && cd /tmp \
-    && wget https://packagecloud.io/install/repositories/varnishcache/varnish60lts/script.rpm.sh \
-    && chmod +x ./script.rpm.sh \
-    && ./script.rpm.sh \
-    && yum install -y varnish varnish-devel \
-    && cd /tmp \
-	&& git clone --depth 1 --branch 6.0-lts https://github.com/varnish/varnish-modules.git \
-    && cd varnish-modules \
-    && ./bootstrap  \
-    && ./configure \
-    && make \
-    && make install 
+RUN { \
+		echo '[varnish]'; \
+		echo 'name=varnish'; \
+		echo 'baseurl=https://packages.varnish-software.com/varnish/el/$releasever/$basearch'; \
+		echo 'repo_gpgcheck=1'; \
+		echo 'enabled=1'; \
+		echo 'gpgcheck=0'; \
+		echo 'gpgkey=https://packages.varnish-software.com/varnish/varnish.pub.asc'; \
+		echo 'sslverify=1'; \
+		echo 'sslcacert=/etc/pki/tls/certs/ca-bundle.crt'; \
+	} >> /etc/yum.repos.d/varnish.repo
+
+RUN dnf install -y  varnish epel-release varnish-modules 
     
 COPY docker/rockylinux-virtuoso7/varnish.service /etc/systemd/system
 COPY docker/rockylinux-virtuoso7/default.vcl /etc/varnish/default.vcl
+# COPY docker/rockylinux-virtuoso7/rewriting.vtc /etc/varnish/rewriting.vtc
 
 RUN systemctl enable varnish
 

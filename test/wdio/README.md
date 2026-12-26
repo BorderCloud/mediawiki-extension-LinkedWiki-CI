@@ -32,11 +32,12 @@ _BROWSER=firefox npx wdio wdio.pushall.js
 ./specs/PushAll/clean_mediawiki1.sh
 ./specs/PushAll/clean_mediawiki2.sh
 _BROWSER=chrome npx wdio wdio.pushall.js
+# _BROWSER=chrome npx wdio wdio.pushall.js   --mochaOpts.grep "Test01"
 
 
 ./specs/LinkedWiki/clean_mediawiki1.sh
 # DEBUG=true npx wdio wdio.linkedwiki.js
-# DEBUG=true npx wdio wdio.linkedwiki.js   --mochaOpts.grep "test32"
+# DEBUG=true npx wdio wdio.linkedwiki.js   --mochaOpts.grep "test33"
 _BROWSER=firefox npx wdio wdio.linkedwiki.js  --spec suite_tests_page.js
 ./specs/LinkedWiki/clean_mediawiki1.sh
 _BROWSER=chrome npx wdio wdio.linkedwiki.js  --spec suite_tests_job.js

@@ -9,21 +9,13 @@ wfLoadExtension( 'CategoryTree' );
 wfLoadExtension( 'Cite' );
 wfLoadExtension( 'CiteThisPage' );
 wfLoadExtension( 'cldr' );
-wfLoadExtension( 'CodeEditor' );
 // wfLoadExtension( 'ConfirmEdit' ); // Disable capcha during the automatic tests
 wfLoadExtension( 'Gadgets' );
 wfLoadExtension( 'ImageMap' );
 wfLoadExtension( 'InputBox' );
-wfLoadExtension( 'Interwiki' );
 wfLoadExtension( 'LinkedWiki' );
 wfLoadExtension( 'Math' );
-wfLoadExtension( 'NamespaceData' );
-$oldVersion = version_compare( $wgVersion, '1.38', '<=' );
-if ( $oldVersion ) {
-    require_once "$IP/extensions/NetworkAuth/NetworkAuth.php";
-} else {
-    wfLoadExtension( 'NetworkAuth' );
-}
+wfLoadExtension( 'NetworkAuth' );
 wfLoadExtension( 'Nuke' );
 wfLoadExtension( 'ParserFunctions' );
 wfLoadExtension( 'PdfHandler' );
@@ -37,7 +29,9 @@ wfLoadExtension( 'TitleBlacklist' );
 wfLoadExtension( 'Translate' );
 wfLoadExtension( 'UniversalLanguageSelector' );
 // wfLoadExtension( 'Variables' ); Todo replace/remove 
-wfLoadExtension( 'WikiEditor' );
+
+//wfLoadExtension( 'CodeMirror' );
+
 
 # Enables use of WikiEditor by default but still allows users to disable it in preferences
 $wgDefaultUserOptions['usebetatoolbar'] = 1;
@@ -55,7 +49,8 @@ $wgDefaultUserOptions['wikieditor-publish'] = 1;
 # Add more configuration options below.
 $wgAllowDisplayTitle = true;
 $wgRestrictDisplayTitle = false;
-
+$wgCodeMirrorEnabledModes['lua'] = true;
+$wgCodeMirrorEnabledModes['turtle'] = true;
 # CleanChanges
 /*
 require_once "$EXT/CleanChanges/CleanChanges.php";
@@ -77,12 +72,12 @@ $wgGroupPermissions['sysop']['translate-manage'] = true;
 $wgTranslateDocumentationLanguageCode = 'qqq';
 
 #wfLoadExtension( 'WikiEditor' );
-#wfLoadExtension( 'CodeEditor' );
 $wgDefaultUserOptions['usebetatoolbar'] = 1;
+
 
 #wfLoadExtension( 'SyntaxHighlight_GeSHi' );
 $wgPygmentizePath = "/usr/local/bin/pygmentize";
 
 $wgScribuntoDefaultEngine = 'luastandalone';
-$wgScribuntoUseGeSHi = true;
-$wgScribuntoUseCodeEditor = true;
+#$wgScribuntoUseGeSHi = true;
+#$wgScribuntoUseCodeEditor = true;

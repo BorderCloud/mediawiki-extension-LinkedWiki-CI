@@ -116,6 +116,29 @@ describe('Mediawiki Test Suite', function () {
         await MainPage.logout();
     });
 
+    function findNewWindowHandle(handlesBefore, handlesAfter) {
+        for (const handle of handlesAfter) {
+            let alreadyExisted = false;
+
+            for (const oldHandle of handlesBefore) {
+                if (handle === oldHandle) {
+                    alreadyExisted = true;
+                    break;
+                }
+            }
+
+            if (!alreadyExisted) {
+                return handle;
+            }
+        }
+
+        if (handlesAfter.length > 0) {
+            return handlesAfter[handlesAfter.length - 1];
+        }
+
+        return null;
+    }
+
     async function pushAndVerify(mainPageTitle, pagesToVerify) {
         await browser.$('#searchInput').setValue(mainPageTitle);
         await browser.$('#searchButton').click();
@@ -143,39 +166,50 @@ describe('Mediawiki Test Suite', function () {
             const isFile = title.startsWith("File:");
             const isDoc = title.endsWith("/doc");
 
-            // get window handle
-            const tabWiki1 = await browser.getWindowHandle()
-            const link = browser.$(`(//a[contains(text(), '${title}')])[1]`)
+            const tabWiki1 = await browser.getWindowHandle();
+            const link = browser.$(`(//a[contains(text(), '${title}')])[1]`);
+            await link.waitForExist({ timeout: 10000 });
             const urlpageWiki2 = await link.getAttribute('href');
             // http://serverdev-mediawiki2.localdomain/wiki/Test09_page
+
+            const handlesBefore = await browser.getWindowHandles();
             await browser.newWindow(urlpageWiki2);
 
-            await browser.pause(2000);
-            // await browser.switchWindow(urlpageWiki2);
+            const handlesAfter = await browser.getWindowHandles();
+            const tabWiki2 = findNewWindowHandle(handlesBefore, handlesAfter);
+
+            await browser.switchToWindow(tabWiki2);
+            await browser.waitUntil(
+                async () => (await browser.getUrl()).includes('mediawiki2'),
+                { timeout: 15000, timeoutMsg: `Expected to be on wiki2, got ${await browser.getUrl()}` }
+            );
 
             if (isFile) {
-                // await browser.$('#firstHeading').waitForExist({ timeout: 30000 });
-                const element =  await browser.$('#firstHeading');
+                const element = await browser.$('#firstHeading');
+                await element.waitForExist({ timeout: 30000 });
                 const actualValue = await element.getText();
                 await browser.closeWindow();
-                await browser.switchWindow(tabWiki1);
-                // await expect(browser.$('#firstHeading')).toHaveText(title);
+                await browser.switchToWindow(tabWiki1);
                 expect(actualValue).toEqual(title);
             } else {
+                const viewSource = await browser.$('#ca-viewsource');
+                await viewSource.waitForClickable({ timeout: 15000 });
+                await viewSource.click();
 
-                await browser.$('#ca-viewsource').click();
                 if (isModule && !isDoc) {
-                    // await browser.pause(5000);
                     const elementCount = (await browser.$$("textarea#wpTextbox1[style*='display: none']")).length;
                     if (elementCount === 1) {
                         await browser.$('.oo-ui-icon-markup').click();
                     }
                 }
+
                 const expectedText = fs.readFileSync(`./specs/PushAll/${filename}`, 'utf8');
                 const element = await browser.$('#wpTextbox1');
+                await element.waitForExist({ timeout: 15000 });
                 const actualValue = await element.getValue();
+
                 await browser.closeWindow();
-                await browser.switchWindow(tabWiki1);
+                await browser.switchToWindow(tabWiki1);
                 expect(actualValue.trim()).toEqual(expectedText.trim());
             }
         }

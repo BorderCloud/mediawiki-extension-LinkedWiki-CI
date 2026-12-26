@@ -10,7 +10,6 @@ fi
 if 
     (./isUpdated.sh wikimedia/mediawiki $1 ;) ||
     (./isUpdated.sh BorderCloud/PushAll master ;) ||
-    (./isUpdated.sh BorderCloud/NamespaceData master ;) ||
     (./isUpdated.sh wikimedia/mediawiki-extensions-LinkedWiki master ;)
 then
     echo START TEST

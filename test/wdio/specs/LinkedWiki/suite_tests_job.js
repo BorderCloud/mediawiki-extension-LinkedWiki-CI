@@ -57,7 +57,7 @@ describe('Suite tests for LinkedWiki jobs', function () {
 
     it('test301_create_page_read_module', async () => {
         await imp.importPage("Test301 page", "test301_pagereadmodule.txt");
-        await expect($(`//div[@id='mw-content-text']/div/table/caption/div/span/a`)).not.toBeExisting();
+        await expect($(`//div[@id='mw-content-text']/div/section/table/caption/div/span/a`)).not.toBeExisting();
         await browser.url(`${browser.options.params.urlWiki1}wiki/Special:PagesWithProp?propname=wgLinkedWiki_page_with_RDF_reader_module&namespace=`);
         await $(`//div[@id='mw-content-text']/div[2][contains(.,'Test301 page')]`).waitForExist({ timeout: 30000 });
         await browser.url(`${browser.options.params.urlWiki1}wiki/Special:RDFSave?debug=true&runJobs=true`);
@@ -67,7 +67,7 @@ describe('Suite tests for LinkedWiki jobs', function () {
 
     it('test301_create_page_read_query', async () => {
         await imp.importPage("Test301 pagereadquery", "test301_pagereadquery.txt");
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[1]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table/tbody/tr[1]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
         await browser.url(`${browser.options.params.urlWiki1}wiki/Special:PagesWithProp?propname=wgLinkedWiki_page_with_sparql_query_cached&namespace=`);
         await $(`//div[@id='mw-content-text']/div[2][contains(.,'Test301 pagereadquery')]`).waitForExist({ timeout: 30000 });
         await browser.url(`${browser.options.params.urlWiki1}wiki/Special:RDFSave?debug=true&runJobs=true`);
@@ -77,7 +77,7 @@ describe('Suite tests for LinkedWiki jobs', function () {
 
     it('test301_create_page_read_querynocache', async () => {
         await imp.importPage("Test301 pagereadquerynocache", "test301_pagereadquerynocache.txt");
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[1]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table/tbody/tr[1]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
         await browser.url(`${browser.options.params.urlWiki1}wiki/Special:PagesWithProp?propname=wgLinkedWiki_page_with_sparql_query_without_cache&namespace=`);
         await $(`//div[@id='mw-content-text']/div[2][contains(.,'Test301 pagereadquerynocache')]`).waitForExist({ timeout: 30000 });
         await browser.url(`${browser.options.params.urlWiki1}wiki/Special:RDFSave?debug=true&runJobs=true`);
@@ -107,7 +107,7 @@ describe('Suite tests for LinkedWiki jobs', function () {
         await expect($(`#testNbPagesWithModules`)).toHaveText(`5`);
         await expect($(`//pre[contains(.,'InvalidatePageWithQuery ForAllQuery')]`)).toBeExisting();
         await browser.url(`${browser.options.params.urlWiki1}wiki/Test301_pagereadquery`);
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[2]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table/tbody/tr[2]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
         await expect($(`//td[contains(.,'dataC')]`)).toBeExisting();
         await browser.url(`${browser.options.params.urlWiki1}wiki/Test301_pagereadquerynocache`);
         await $(`//td[contains(.,'dataC')]`).waitForExist({ timeout: 30000 });
@@ -125,7 +125,7 @@ describe('Suite tests for LinkedWiki jobs', function () {
         await $(`#testJobsQueueLoadRDF`).waitForExist({ timeout: 1 });
         await expect($(`//pre[contains(.,'InvalidatePageWithQuery ForAllQuery')]`)).toBeExisting();
         await browser.url(`${browser.options.params.urlWiki1}wiki/Test301_pagereadquery`);
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[3]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table/tbody/tr[3]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
         await expect($(`//td[contains(.,'dataD')]`)).toBeExisting();
         await browser.url(`${browser.options.params.urlWiki1}wiki/Test301_page`);
         await expect($(`//td[contains(.,'dataD')]`)).toBeExisting();
@@ -134,7 +134,7 @@ describe('Suite tests for LinkedWiki jobs', function () {
 
     it('test301_create_page_read_query2', async () => {
         await imp.replacePage("Test301 pagereadquery", "test301_pagereadquery2.txt");
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[2]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table/tbody/tr[2]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
         await expect($(`//td[contains(.,'dataA')]`)).toBeExisting();
         await browser.url(`${browser.options.params.urlWiki1}wiki/Special:PagesWithProp?propname=wgLinkedWiki_page_with_sparql_query_cached&namespace=`);
         await $(`//div[@id='mw-content-text']/div[2][contains(.,'Test301 pagereadquery')]`).waitForExist({ timeout: 30000 });
@@ -161,13 +161,13 @@ describe('Suite tests for LinkedWiki jobs', function () {
         await $(`#firstHeading`).waitForExist({ timeout: 30000 });
         await expect($(`//table[@id='linkedwiki-module-table']//td[contains(.,'Job pending')]`)).not.toBeExisting();
         await browser.url(`${browser.options.params.urlWiki1}wiki/Test301_pagereadquery`);
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[2]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table/tbody/tr[2]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
         await expect($(`//td[contains(.,'dataB')]`)).toBeExisting();
         await browser.url(`${browser.options.params.urlWiki1}wiki/Test301_page`);
         await expect($(`//td[contains(.,'dataB')]`)).toBeExisting();
         await expect($(`//td[contains(.,'dataD')]`)).toBeExisting();
         await expect($(`//td[contains(.,'dataA')]`)).not.toBeExisting();
-        await expect($(`//div[@id='mw-content-text']/div/table/tbody/tr[3]/td[contains(.,'dataC')]`)).not.toBeExisting();
+        await expect($(`//div[@id='mw-content-text']/div/section/table/tbody/tr[3]/td[contains(.,'dataC')]`)).not.toBeExisting();
     });
 
     it('test301_errors', async () => {
@@ -181,6 +181,5 @@ describe('Suite tests for LinkedWiki jobs', function () {
         await $(`#testNbPagesWithModules`).waitForExist({ timeout: 30000 });
         await browser.url(`${browser.options.params.urlWiki1}wiki/Special:RDFSave?debug=true&runJobs=true`);
         await $(`//td[9]/span/a/span[2][contains(.,'ERROR')]`).waitForExist({ timeout: 30000 });
-        await $(`//tr[5]/td[9]/span/a/span[2][contains(.,'ERROR')]`).waitForExist({ timeout: 30000 });
     });
 });

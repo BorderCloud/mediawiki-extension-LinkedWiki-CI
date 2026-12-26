@@ -1,0 +1,73 @@
+<rdf>
+prefix sh: <http://www.w3.org/ns/shacl#>
+prefix ex: <http://example.org/ns#>
+prefix schema: <http://schema.org/>
+prefix xsd: <http://www.w3.org/2001/XMLSchema#>
+
+</rdf>
+
+== data  ==
+<rdf>
+
+# 1. Conforme (aucune alerte)
+ex:Alice
+	a schema:Person ;
+	schema:name "Alice Martin" ;
+	schema:email "alice@example.org" ;
+	schema:url <https://example.org/alice> .
+
+# 2. Déclenche Violation (nom manquant) + Warning (email invalide)
+ex:Bob
+	a schema:Person ;
+	schema:email "bob-at-example.org" .
+
+# 3. Déclenche Info (url absente)
+ex:Claire
+	a schema:Person ;
+	schema:name "Claire Dupont" ;
+	schema:email "claire@example.org" .
+
+# 4. Déclenche Violation (mauvais datatype de date)
+ex:Article_42
+	a schema:Article ;
+	schema:datePublished "2026-13-45" .
+</rdf>
+
+
+== shacl  ==
+<rdf constraint='shacl'>
+ex:PersonShape
+	a sh:NodeShape ;
+	sh:targetClass schema:Person ;
+	sh:property [
+		sh:path schema:name ;
+		sh:datatype xsd:string ;
+		sh:minCount 1 ;
+		sh:maxCount 1 ;
+		sh:severity sh:Violation ;
+		sh:message "A Person must have exactly one string name (schema:name)." ;
+	] ;
+	sh:property [
+		sh:path schema:email ;
+		sh:pattern "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" ;
+		sh:severity sh:Warning ;
+		sh:message "Email address does not match a standard format." ;
+	] ;
+	sh:property [
+		sh:path schema:url ;
+		sh:nodeKind sh:IRI ;
+		sh:severity sh:Info ;
+		sh:message "Recommended: provide an IRI homepage URL for future linking." ;
+	] .
+
+ex:ArticleShape
+	a sh:NodeShape ;
+	sh:targetClass schema:Article ;
+	sh:property [
+		sh:path schema:datePublished ;
+		sh:datatype xsd:date ;
+		sh:minCount 1 ;
+		sh:severity sh:Violation ;
+		sh:message "Article must include a valid ISO date (xsd:date)." ;
+	] .
+</rdf>

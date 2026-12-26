@@ -46,36 +46,36 @@ describe('Suite tests for LinkedWiki pages', function () {
         await expect($(`//div[@id='mw-content-text']/table[2]/tbody/tr[6]/td[2]`)).toHaveText(`http://www.example.org/sparql`);
         await expect($(`//div[@id='mw-content-text']/table[2]/tbody/tr[8]/td[2]`)).toHaveText(`see file: LocalSettings.php`);
         await expect($(`//div[@id='mw-content-text']/table[2]/tbody/tr[9]/td[2]`)).toHaveText(`see file: LocalSettings.php`);
-        await expect($(`//div[@id='mw-content-text']/table/tbody/tr[11]/td[2]`)).toHaveText(`POST`);
-        await expect($(`//div[@id='mw-content-text']/table/tbody/tr[12]/td[2]`)).toHaveText(`POST`);
-        await expect($(`//div[@id='mw-content-text']/table/tbody/tr[13]/td[2]`)).toHaveText(`query`);
-        await expect($(`//div[@id='mw-content-text']/table/tbody/tr[14]/td[2]`)).toHaveText(`update`);
-        await expect($(`//div[@id='mw-content-text']/table[2]/tbody/tr[15]/td[2]`)).toHaveText(`SimpleStorageMethod`);
+        await expect($(`//div[@id="mw-content-text"]/table[1]/tbody/tr[11]/td[2]`)).toHaveText(`POST`);
+        await expect($(`//div[@id='mw-content-text']/table[1]/tbody/tr[12]/td[2]`)).toHaveText(`POST`);
+        await expect($(`//div[@id='mw-content-text']/table[1]/tbody/tr[13]/td[2]`)).toHaveText(`query`);
+        await expect($(`//div[@id='mw-content-text']/table[1]/tbody/tr[14]/td[2]`)).toHaveText(`update`);
+        await expect($(`//div[@id='mw-content-text']/table[2]/tbody/tr[15]/td[2]`)).toHaveText(`MediaWiki\\Extension\\LinkedWiki\\SimpleStorageMethod`);
         await expect($(`//table[2]/tbody/tr[17]/td[2]/pre[contains(.,'INSERT DATA')]`)).toBeExisting();
         await expect($(`//table[2]/tbody/tr[18]/td[2]/pre[contains(.,'SELECT DISTINCT  ?value')]`)).toBeExisting();
         await expect($(`//table[2]/tbody/tr[19]/td[2]/pre[contains(.,'SELECT DISTINCT  ?value')]`)).toBeExisting();
         await expect($(`//table[2]/tbody/tr[20]/td[2]/pre[contains(.,'SELECT DISTINCT  ?value')]`)).toBeExisting();
-        await expect($(`//div[@id='mw-content-text']/table/tbody/tr[22]/td[2]`)).toHaveText(`en`);
+        await expect($(`//div[@id='mw-content-text']/table[1]/tbody/tr[22]/td[2]`)).toHaveText(`en`);
         await expect($(`.wikitable:nth-child(10) tr:nth-child(2) > td`)).toHaveText(`http://database-test1.localdomain/data`);
         await expect($(`.wikitable:nth-child(8) tr:nth-child(6) > td:nth-child(2)`)).toHaveText(`https://query.wikidata.org/sparql`);
         await expect($(`.wikitable:nth-child(8) tr:nth-child(11) > td:nth-child(2)`)).toHaveText(`GET`);
-        await expect($(`.wikitable:nth-child(8) tr:nth-child(15) > td:nth-child(2)`)).toHaveText(`WikidataStorageMethod`);
-        await expect($(`//div[@id='mw-content-text']/table/tbody/tr[2]/td[2]`)).toHaveText(`Disable`);
+        await expect($(`.wikitable:nth-child(8) tr:nth-child(15) > td:nth-child(2)`)).toHaveText(`MediaWiki\\Extension\\LinkedWiki\\WikidataStorageMethod`);
+        await expect($(`//div[@id="mw-content-text"]/table[4]/tbody/tr[7]/td`)).toHaveText(`Enable`);
     });
 
     it('test01', async () => {
         await imp.importPage("Test01 page","test01_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[16]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table[1]/tbody/tr[16]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
     });
 
     it('test02', async () => {
         await imp.importPage("Test02 page","test02_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[6]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table[1]/tbody/tr[6]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
     });
 
     it('test03', async () => {
         await imp.importPage("Test03 page","test03_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[6]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table[1]/tbody/tr[6]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
     });
 
     it('test04', async () => {
@@ -85,86 +85,86 @@ describe('Suite tests for LinkedWiki pages', function () {
 
     it('test05', async () => {
         await imp.importPage("Test05 page","test05_page.txt");
-        await $(`//div[@id='mw-content-text']/div/pre[contains(.,'where { <http://')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/pre[contains(.,'where { <http://')]`).waitForExist({ timeout: 30000 });
     });
 
     it('test06', async () => {
         await imp.importPage("Test06 page","test06_page.txt");
-        await $(`//div[@id='mw-content-text']/div/pre[contains(.,'where { <http://')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/pre[contains(.,'where { <http://')]`).waitForExist({ timeout: 30000 });
     });
 
     it('test07', async () => {
         await imp.importPage("Test07 page","test07_page.txt");
-        await $(`//div[@id='mw-content-text']/div/pre[contains(.,'where { <http://')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/pre[contains(.,'where { <http://')]`).waitForExist({ timeout: 30000 });
     });
 
     it('test08', async () => {
         await imp.importPage("Test08 page","test08_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table`).waitForExist({ timeout: 30000 });
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th`)).toHaveText(`name1`);
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th[2]`)).toHaveText(`name2`);
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th[3]`)).toHaveText(`name3`);
+        await $(`//div[@id='mw-content-text']/div/section/table`).waitForExist({ timeout: 30000 });
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[1]`)).toHaveText(`name1`);
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[2]`)).toHaveText(`name2`);
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[3]`)).toHaveText(`name3`);
     });
 
     it('test09', async () => {
         await imp.importPage("Test09 page","test09_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table`).waitForExist({ timeout: 30000 });
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th`)).toHaveText(`name1`);
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th[2]`)).toHaveText(`name2`);
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th[3]`)).toHaveText(`name3`);
+        await $(`//div[@id='mw-content-text']/div/section/table`).waitForExist({ timeout: 30000 });
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[1]`)).toHaveText(`name1`);
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[2]`)).toHaveText(`name2`);
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[3]`)).toHaveText(`name3`);
     });
 
     it('test10', async () => {
         await imp.importPage("Test10 page","test10_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table`).waitForExist({ timeout: 30000 });
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th[1]`)).toHaveText(`name1`);
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th[2]`)).toHaveText(`name2`);
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th[3]`)).toHaveText(`name3`);
+        await $(`//div[@id='mw-content-text']/div/section/table`).waitForExist({ timeout: 30000 });
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[1]`)).toHaveText(`name1`);
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[2]`)).toHaveText(`name2`);
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[3]`)).toHaveText(`name3`);
     });
 
     it('test11', async () => {
         await imp.importPage("Test11 page","test11_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table`).waitForExist({ timeout: 30000 });
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th`)).toHaveText(``)
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th[2]`)).toHaveText(`name2`);
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th[3]`)).toHaveText(`name3`);
+        await $(`//div[@id='mw-content-text']/div/section/table`).waitForExist({ timeout: 30000 });
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[1]`)).toHaveText(``)
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[2]`)).toHaveText(`name2`);
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[3]`)).toHaveText(`name3`);
     });
 
     it('test12', async () => {
         await imp.importPage("Test12 page","test12_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table`).waitForExist({ timeout: 30000 });
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th`)).toHaveText(``)
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th[2]`)).toHaveText(`name2`);
-        // Selenium IDE: verifyText | xpath=//div[@id='mw-content-text']/div/table/thead/tr/th[3] | name3
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th[3]`)).toHaveText(`name3`);
+        await $(`//div[@id='mw-content-text']/div/section/table`).waitForExist({ timeout: 30000 });
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[1]`)).toHaveText(``)
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[2]`)).toHaveText(`name2`);
+        // Selenium IDE: verifyText | xpath=//div[@id='mw-content-text']/div/section/table/thead/tr/th[3] | name3
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[3]`)).toHaveText(`name3`);
     });
 
     it('test13', async () => {
         await imp.importPage("Test13 page","test13_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table`).waitForExist({ timeout: 30000 });
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th`)).toHaveText(``)
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th[2]`)).toHaveText(`name2`);
-        await expect($(`//div[@id='mw-content-text']/div/table/thead/tr/th[3]`)).toHaveText(`name3`);
+        await $(`//div[@id='mw-content-text']/div/section/table`).waitForExist({ timeout: 30000 });
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[1]`)).toHaveText(``)
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[2]`)).toHaveText(`name2`);
+        await expect($(`//div[@id='mw-content-text']/div/section/table[1]/thead/tr/th[3]`)).toHaveText(`name3`);
     });
 
     it('test14', async () => {
         await imp.importPage("Template:Test14 page template","test14_template.txt");
         await imp.importPage("Test14 page","test14_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table`).waitForExist({ timeout: 30000 });
         await expect($(`th`)).toHaveText(`Name1`);
     });
 
     it('test15', async () => {
         await imp.importPage("Template:Test15 page template","test15_template.txt");
         await imp.importPage("Test15 page","test15_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table`).waitForExist({ timeout: 30000 });
         await expect($(`th`)).toHaveText(`Name1`);
     });
 
     it('test16', async () => {
         await imp.importPage("Template:Test16 page template","test16_template.txt");
         await imp.importPage("Test16 page","test16_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table`).waitForExist({ timeout: 30000 });
         await expect($(`th`)).toHaveText(`Name1`);
     });
 
@@ -172,36 +172,36 @@ describe('Suite tests for LinkedWiki pages', function () {
         await imp.importPage("Template:Test17 page template1","test17_template1.txt");
         await imp.importPage("Template:Test17 page template2","test17_template2.txt");
         await imp.importPage("Test17 page","test17_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table`).waitForExist({ timeout: 30000 });
     });
 
     it('test18', async () => {
         await imp.importPage("Template:Test18 page template1","test18_template1.txt");
         await imp.importPage("Template:Test18 page template2","test18_template2.txt");
         await imp.importPage("Test18 page","test18_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table`).waitForExist({ timeout: 30000 });
     });
 
     it('test19', async () => {
         await imp.importPage("Template:Test19 page template1","test19_template1.txt");
         await imp.importPage("Template:Test19 page template2","test19_template2.txt");
         await imp.importPage("Test19 page","test19_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table`).waitForExist({ timeout: 30000 });
     });
 
     it('test20', async () => {
         await imp.importPage("Test20 page","test20_page.txt");
-        await $(`//div[@id='mw-content-text']/div/pre[contains(.,'INPUT WIKI:')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/pre[contains(.,'INPUT WIKI:')]`).waitForExist({ timeout: 30000 });
     });
 
     it('test21', async () => {
         await imp.importPage("Test21 page","test21_page.txt");
-        await $(`//div[@id='mw-content-text']/div/pre[contains(.,'INPUT WIKI:')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/pre[contains(.,'INPUT WIKI:')]`).waitForExist({ timeout: 30000 });
     });
 
     it('test22', async () => {
         await imp.importPage("Test22 page","test22_page.txt");
-        await $(`//div[@id='mw-content-text']/div/pre[contains(.,'INPUT WIKI:')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/pre[contains(.,'INPUT WIKI:')]`).waitForExist({ timeout: 30000 });
     });
 
     it('test23', async () => {
@@ -222,17 +222,17 @@ describe('Suite tests for LinkedWiki pages', function () {
 
     it('test26', async () => {
         await imp.importPage("Test26 page","test26_page.txt");
-        await $(`//div[@id='mw-content-text']/div/p[contains(.,'||')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/p[contains(.,'||')][1]`).waitForExist({ timeout: 30000 });
     });
 
     it('test27', async () => {
         await imp.importPage("Test27 page","test27_page.txt");
-        await $(`//div[@id='mw-content-text']/div/p[contains(.,'||')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/p[contains(.,'||')][1]`).waitForExist({ timeout: 30000 });
     });
 
     it('test28', async () => {
         await imp.importPage("Test28 page","test28_page.txt");
-        await $(`//div[@id='mw-content-text']/div/p[contains(.,'||')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/p[contains(.,'||')][1]`).waitForExist({ timeout: 30000 });
     });
 
 
@@ -240,24 +240,24 @@ describe('Suite tests for LinkedWiki pages', function () {
         await imp.importModule("Module:Test29 page","test29_module.lua");
         await imp.importPage("Test29 page","test29_page.txt");
         MainPage.purge()
-        await $(`//div[@id='mw-content-text']/div/pre[contains(.,'TEST')]`).waitForExist({ timeout: 60000 });
-        await expect($(`//div[@id='mw-content-text']/div/pre[contains(.,'KO')]`)).not.toBeExisting();
+        await $(`//div[@id='mw-content-text']/div/section/pre[contains(.,'TEST')]`).waitForExist({ timeout: 60000 });
+        await expect($(`//div[@id='mw-content-text']/div/section/pre[contains(.,'KO')]`)).not.toBeExisting();
     });
 
     it('test30', async () => {
         await imp.importModule("Module:Test30 page","test30_module.lua");
         await imp.importPage("Test30 page","test30_page.txt");
         MainPage.purge()
-        await $(`//div[@id='mw-content-text']/div/pre[contains(.,'TEST')]`).waitForExist({ timeout: 60000 });
-        await expect($(`//div[@id='mw-content-text']/div/pre[contains(.,'KO')]`)).not.toBeExisting();
+        await $(`//div[@id='mw-content-text']/div/section/pre[contains(.,'TEST')]`).waitForExist({ timeout: 60000 });
+        await expect($(`//div[@id='mw-content-text']/div/section/pre[contains(.,'KO')]`)).not.toBeExisting();
     });
 
     it('test31', async () => {
         await imp.importModule("Module:Test31 page","test31_module.lua");
         await imp.importPage("Test31 page","test31_page.txt");
         MainPage.purge()
-        await $(`//div[@id='mw-content-text']/div/pre[contains(.,'TEST')]`).waitForExist({ timeout: 60000 });
-        await expect($(`//div[@id='mw-content-text']/div/pre[contains(.,'KO')]`)).not.toBeExisting();
+        await $(`//div[@id='mw-content-text']/div/section/pre[contains(.,'TEST')]`).waitForExist({ timeout: 60000 });
+        await expect($(`//div[@id='mw-content-text']/div/section/pre[contains(.,'KO')]`)).not.toBeExisting();
     });
 
     it('test32', async () => {
@@ -277,7 +277,7 @@ describe('Suite tests for LinkedWiki pages', function () {
         await expect(actualValue.trim()).toEqual(expectedText.trim());
         await browser.url(browser.options.params.urlWiki1);
         await imp.importPage("Test32 page","test32_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[1]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table[1]/tbody/tr[1]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
         await browser.url(`${browser.options.params.urlWiki1}wiki/Special:SpecialPages`);
         await $(`a=Refresh database`).click();
         await $(`a=Save the RDF data in the wiki and/or refresh the queries`).click();
@@ -285,13 +285,13 @@ describe('Suite tests for LinkedWiki pages', function () {
         await expect($(`//pre[contains(.,'Load <http://serverdev-mediawiki1.localdomain/w/index.php?title=Data:Test32_page&action=raw&export=rdf> into graph <http://database-test1.localdomain/data> -- done')]`)).toBeExisting();
         await browser.url(`${browser.options.params.urlWiki1}wiki/Test32_page`);
         await MainPage.purge();
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[2]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table[1]/tbody/tr[2]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
     });
 
     it('test33', async () => {
         await imp.importModule("Module:Test33 page","test33_module.txt");
         await imp.importPage("Test33 page","test33_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[2]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table[2]/tbody/tr[2]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
         await $(`#p-cactions > .vector-menu-checkbox`).click();
         await $(`a=Move`).click();
         await $(`#firstHeading`).waitForExist({ timeout: 30000 });
@@ -301,10 +301,10 @@ describe('Suite tests for LinkedWiki pages', function () {
         await $(`#firstHeading`).waitForExist({ timeout: 30000 });
         await expect($(`#firstHeading`)).toHaveText(`Move succeeded`);
         await $(`#movepage-newlink`).click();
-        await $(`//div[@id='mw-content-text']/div/table[2]/tbody/tr[2]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
-        await $(`//div[@id='mw-content-text']/div/table[3]/tbody/tr[1]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
-        await $(`//div[@id='mw-content-text']/div/table[4]/tbody/tr[2]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
-        await expect($(`//a[contains(@href, '/w/index.php?title=Test33_pageMoved&action=purge')]`)).toBeExisting();
+        await $(`//div[@id='mw-content-text']/div/section/table[2]/tbody/tr[2]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table[3]/tbody/tr[1]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table[4]/tbody/tr[2]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await expect($(`(//a[contains(@href, '/w/index.php?title=Test33_pageMoved&action=purge')])[1]`)).toBeExisting();
         await $(`#p-cactions > .vector-menu-checkbox`).click();
         await $(`a=Delete`).click();
         const buttonName = (await $$(`//button[@name='wpConfirmB']`)).length;
@@ -365,11 +365,9 @@ describe('Suite tests for LinkedWiki pages', function () {
         await $(`//pre[4]`).waitForDisplayed({ timeout: 60000 });
         await $(`//pre[contains(.,'Load <http://serverdev-mediawiki1.localdomain/w/index.php?title=Data:Test35_page&action=raw&export=rdf> into graph <http://database-test1.localdomain/data> -- done')]`).waitForExist({ timeout: 30000 });
         await $(`a=Special pages`).click();
-        await $(`a=RDF test cases`).click();
-        await $(`a=Refresh test cases`).click();
-        await $(`//td[contains(.,'value not of datatype')]`).waitForExist({ timeout: 30000 });
-        await expect($(`//pre[contains(.,'http://example.com/graph1')]`)).toBeExisting();
-        await expect($(`//pre[contains(.,'http://example.com/graph2')]`)).toBeExisting();
+        await $(`a=SHACL report`).click();
+        await $(`a=Refresh SHACL report`).click();
+        await $(`//td[contains(.,'Value is not Literal with datatype xsd:string')]`).waitForExist({ timeout: 30000 });
     });
 
     it('test36', async () => {
@@ -388,9 +386,10 @@ describe('Suite tests for LinkedWiki pages', function () {
 
     it('test37', async () => {
         await imp.importPage("Data:Test37 page","test37_data_with_error.txt");
-        await $(`//div[@id='mw-content-text']/div/div[contains(.,'syntax error at')]`).waitForExist({ timeout: 30000 });
+        
+        await $(`//*[@id="mw-content-text"]/div[1]/div/div[contains(.,'Bad syntax')]`).waitForExist({ timeout: 30000 });
         await imp.editWithFile("test37_data.txt");
-        await expect($(`//div[@id='mw-content-text']/div/div[contains(.,'syntax error at')]`)).not.toBeExisting();
+        await expect($(`//div[@id='mw-content-text']/div/section/div[contains(.,'Bad syntax')]`)).not.toBeExisting();
         await expect($(`a=Pages with syntax highlighting errors`)).not.toBeExisting();
     });
 
@@ -398,15 +397,15 @@ describe('Suite tests for LinkedWiki pages', function () {
         await imp.importModule("Module:Test38 page","test38_module.lua");
         await imp.importPage("Test38 page","test38_page.txt");
         await MainPage.purge();
-        await $(`//div[@id='mw-content-text']/div/pre[contains(.,'TEST')]`).waitForExist({ timeout: 60000 });
-        await expect($(`//div[@id='mw-content-text']/div/pre[contains(.,'KO')]`)).not.toBeExisting();
+        await $(`//div[@id='mw-content-text']/div/section/pre[contains(.,'TEST')]`).waitForExist({ timeout: 60000 });
+        await expect($(`//div[@id='mw-content-text']/div/section/pre[contains(.,'KO')]`)).not.toBeExisting();
     });
 
     it('test39', async () => {
         await imp.importPage("Test39 page","test39_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[16]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[15]/td`).waitForDisplayed({ timeout: 1, reverse: true });
-        await $(`//div[@id='mw-content-text']/div/table/tbody/tr[5]/td`).waitForDisplayed({ timeout: 1 });
+        await $(`//div[@id='mw-content-text']/div/section/table[1]/tbody/tr[16]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table[1]/tbody/tr[15]/td[1]`).waitForDisplayed({ timeout: 1000, reverse: true });
+        await $(`//div[@id='mw-content-text']/div/section/table[1]/tbody/tr[5]/td[1]`).waitForDisplayed({ timeout: 1000 });
     });
 
     it('test40', async () => {
@@ -445,14 +444,14 @@ describe('Suite tests for LinkedWiki pages', function () {
 
     it('test42', async () => {
         await imp.importPage("Test42 page","test42_page.txt");
-        await $(`#firstHeading`).waitForExist({ timeout: 30000 });
+        await $(`#firstHeading`).waitForExist({ timeout: 40000 });
         await expect($(`//p[contains(.,'error')]`)).not.toBeExisting();
     });
 
     it('test43', async () => {
         await imp.importPage("Template:Test43 page template1","test43_template1.txt");
         await imp.importPage("Test43 page","test43_page.txt");
-        await $(`//div[@id='mw-content-text']/div/table`).waitForExist({ timeout: 30000 });
+        await $(`//div[@id='mw-content-text']/div/section/table[1]`).waitForExist({ timeout: 30000 });
         await expect($(`//p[contains(.,'error')]`)).not.toBeExisting();
     });
 
@@ -479,84 +478,140 @@ describe('Suite tests for LinkedWiki pages', function () {
         await expect($(`//p[contains(.,'error')]`)).not.toBeExisting();
     });
 
-    it('test100_special_sparql_T1_html', async () => {
+    it('test47', async () => {
+        await imp.importPage("Data:Test47 page","test47_data.txt");
+        await $(`a=RDF schema`).waitForExist({ timeout: 30000 });
+        await $(`a=RDF page`).waitForExist({ timeout: 30000 });
+        await $(`a=Special pages`).click();
+        await $(`a=Refresh database`).click();
+        await $(`a=Save the RDF data in the wiki and/or refresh the queries`).click();
+        await $(`//pre[4]`).waitForDisplayed({ timeout: 60000 });
+        await $(`//pre[contains(.,'Load <http://serverdev-mediawiki1.localdomain/w/index.php?title=Data:Test47_page&action=raw&export=rdf> into graph <http://database-test1.localdomain/data> -- done')]`).waitForExist({ timeout: 30000 });
+        await $(`a=Special pages`).click();
+        await $(`a=SHACL report`).click();
+        await $(`a=Refresh SHACL report`).click();
+        await $(`//td[contains(.,'Email address does not match a standard format.')]`).waitForExist({ timeout: 30000 });
+    });
+
+    // The page is ready when form.js has built the list of charts
+    const openSpecialSparqlQuery = async () => {
         await browser.url(`${browser.options.params.urlWiki1}wiki/Special:SparqlQuery`);
-        await $(`.custom-control:nth-child(2) > .custom-control-label`).click();
-        await $(`#execQuery`).waitForDisplayed({ timeout: 30000 });
+        await waitSpecialSparqlQuery();
+    };
+    const waitSpecialSparqlQuery = async () => {
+        await $(`#formSparqlQuery .ts-wrapper`).waitForExist({ timeout: 30000 });
+    };
+    const openWikiTab = async () => {
+        await $(`#wikiTabButton`).click();
+    };
+    const wikiText = (text) => $(`//pre[@id='consoleWiki'][contains(.,'${text}')]`);
+    const lastRowOfPhpTable = () => $(`//div[@id='result']/table[1]/tbody/tr[16]/td[contains(.,'Duration of query')]`);
+    const dataTableInfo = () => $(`//div[@id='result-datatable_info'][contains(.,'Showing 1 to 10 of 15 entries')]`);
+
+    it('test100_special_sparql_T1_html', async () => {
+        await openSpecialSparqlQuery();
+        await $(`label[for="radio2"]`).click();
         await $(`#execQuery`).click();
+        await lastRowOfPhpTable().waitForExist({ timeout: 30000 });
+        await waitSpecialSparqlQuery();
         await expect($(`//select[@id='config'][contains(.,'http://database-test1.localdomain/data')]`)).toBeExisting();
-        await $(`//div[@id='result']/table/tbody/tr[16]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
-        await $(`a=Howto use this query in this wiki`).click();
-        await expect($(`//pre[contains(.,'SELECT')]`)).toBeExisting();
+        await openWikiTab();
+        await expect(wikiText('SELECT')).toBeDisplayed();
     });
 
 
     it('test101_special_sparql_T1_js', async () => {
-        await browser.url(`${browser.options.params.urlWiki1}wiki/Special:SparqlQuery`);
-        await $(`#execQuery`).waitForDisplayed({ timeout: 30000 });
+        await openSpecialSparqlQuery();
         await $(`#config`).selectByVisibleText(`http://www.wikidata.org`);
-        await $(`#execQuery`).waitForDisplayed({ timeout: 30000 });
-        await browser.pause(1000);
+        await expect($(`#method`)).toHaveValue('GET');
         await $(`#execQuery`).click();
-        await expect($(`//select[@id='config'][contains(.,'http://www.wikidata.org')]`)).toBeExisting();
-        await $(`//div[@id='result-datatable_info'][contains(.,'Showing 1 to 10 of 15 entries')]`).waitForExist({ timeout: 5000 });
-        await $(`a=Howto use this query in this wiki`).click();
-        await expect($(`//pre[contains(.,'options=width=100%!height=500px')]`)).toBeExisting();
+        await dataTableInfo().waitForExist({ timeout: 30000 });
+        await openWikiTab();
+        await expect(wikiText('options=width=100%!height=500px')).toBeDisplayed();
     });
 
     it('test102_special_sparql_T2_html', async () => {
-        await browser.url(`${browser.options.params.urlWiki1}wiki/Special:SparqlQuery`);
-        await $(`#execQuery`).waitForExist({ timeout: 30000 });
+        await openSpecialSparqlQuery();
         await $(`#config`).selectByVisibleText(`http://database-test1.localdomain/data`);
-        await $(`.custom-control:nth-child(2) > .custom-control-label`).click();
-        await $(`#execQuery`).waitForDisplayed({ timeout: 30000 });
-        await browser.pause(1000);
+        await $(`label[for="radio2"]`).click();
         await $(`#execQuery`).click();
+        await lastRowOfPhpTable().waitForExist({ timeout: 30000 });
+        await waitSpecialSparqlQuery();
         await expect($(`//select[@id='config'][contains(.,'http://www.wikidata.org')]`)).toBeExisting();
-        await $(`//div[@id='result']/table/tbody/tr[16]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 5000 });
-        await $(`a=Howto use this query in this wiki`).click();
-        await expect($(`//pre[contains(.,'SELECT')]`)).toBeExisting();
+        await openWikiTab();
+        await expect(wikiText('SELECT')).toBeDisplayed();
     });
 
     it('test103_special_sparql_T2_js', async () => {
-        await browser.url(`${browser.options.params.urlWiki1}wiki/Special:SparqlQuery`);
-        await $(`#execQuery`).waitForExist({ timeout: 30000 });
+        await openSpecialSparqlQuery();
         await $(`#config`).selectByVisibleText(`http://database-test1.localdomain/data`);
-        await $(`#execQuery`).waitForDisplayed({ timeout: 30000 });
-        await browser.pause(1000);
         await $(`#execQuery`).click();
-        await $(`#result`).waitForExist({ timeout: 30000 });
         await expect($(`#result`)).toHaveText(`This SPARQL service is not accessible via Javascript.`);
     });
 
 
     it('test104_special_sparql_T3_html', async () => {
-        await browser.url(`${browser.options.params.urlWiki1}wiki/Special:SparqlQuery`);
-        await $(`#execQuery`).waitForExist({ timeout: 30000 });
-        await browser.pause(1000);
+        await openSpecialSparqlQuery();
         await $(`#config`).selectByVisibleText(`Other`);
         await $(`#endpointOther`).setValue(`http://database-test1.localdomain:8890/sparql`);
-        await $(`.custom-control:nth-child(2) > .custom-control-label`).click();
-        await $(`#execQuery`).waitForExist({ timeout: 30000 });
-        await browser.pause(1000);
+        await $(`label[for="radio2"]`).click();
         await $(`#execQuery`).click();
-        await $(`//div[@id='result']/table/tbody/tr[16]/td[contains(.,'Duration of query')]`).waitForExist({ timeout: 30000 });
-        await $(`a=Howto use this query in this wiki`).click();
-        await expect($(`//pre[contains(.,'endpoint=http://database-test1.localdomain:8890/sparql')]`)).toBeExisting();
+        await lastRowOfPhpTable().waitForExist({ timeout: 30000 });
+        await waitSpecialSparqlQuery();
+        await openWikiTab();
+        await expect(wikiText('endpoint=http://database-test1.localdomain:8890/sparql')).toBeDisplayed();
     });
 
     it('test105_special_sparql_T3_js', async () => {
-        await browser.url(`${browser.options.params.urlWiki1}wiki/Special:SparqlQuery`);
-        await $(`#execQuery`).waitForExist({ timeout: 30000 });
-        await browser.pause(1000);
+        await openSpecialSparqlQuery();
         await $(`#config`).selectByVisibleText(`Other`);
         await $(`#endpointOther`).setValue(`http://database-test1.localdomain:8890/sparql`);
-        await $(`#execQuery`).waitForExist({ timeout: 30000 });
-        await browser.pause(1000);
         await $(`#execQuery`).click();
-        await $(`//div[@id='result-datatable_info'][contains(.,'Showing 1 to 10 of 15 entries')]`).waitForExist({ timeout: 5000 });
-        await $(`a=Howto use this query in this wiki`).click();
-        await expect($(`//div[@id='htmlTab']/div/pre[contains(.,'SELECT')]`)).toBeExisting();
+        await dataTableInfo().waitForExist({ timeout: 30000 });
+        await openWikiTab();
+        await expect(wikiText('SELECT')).toBeDisplayed();
+    });
+
+    it('test106_special_sparql_tabs_html_and_javascript', async () => {
+        await openSpecialSparqlQuery();
+        await $(`#config`).selectByVisibleText(`http://www.wikidata.org`);
+        await $(`#execQuery`).click();
+        await dataTableInfo().waitForExist({ timeout: 30000 });
+        await $(`#htmlTabButton`).click();
+        await expect($(`//pre[@id='consoleHtml'][contains(.,'data-sgvizler-query')]`)).toBeDisplayed();
+        await $(`#scriptTabButton`).click();
+        await expect($(`//pre[@id='consoleScript'][contains(.,'sgvizler2.containerDrawAll')]`)).toBeDisplayed();
+    });
+
+    it('test107_special_sparql_table_only_hides_sgvizler_fields', async () => {
+        await openSpecialSparqlQuery();
+        await $(`label[for="radio2"]`).click();
+        await expect($(`#sgvizlerInputsForm`)).not.toBeDisplayed();
+        await expect($(`#seeDoc`)).not.toBeDisplayed();
+        await expect($(`#htmlTabButton`)).not.toBeDisplayed();
+        await $(`label[for="radio1"]`).click();
+        await expect($(`#sgvizlerInputsForm`)).toBeDisplayed();
+        await expect($(`#seeDoc`)).toBeDisplayed();
+        await expect($(`#htmlTabButton`)).toBeDisplayed();
+    });
+
+    it('test108_special_sparql_select_chart', async () => {
+        const mapChart = 'leaflet.visualization.Map';
+        await openSpecialSparqlQuery();
+        await $(`#config`).selectByVisibleText(`http://www.wikidata.org`);
+        await $(`#formSparqlQuery .ts-control`).click();
+        const option = $(`#formSparqlQuery .ts-dropdown [data-value="${mapChart}"]`);
+        await option.waitForDisplayed({ timeout: 5000 });
+        await option.click();
+        // Fails here if the chart was not selected
+        await expect($(`#chart`)).toHaveValue(mapChart);
+        // Leave the list of charts, so that the button does not move during the click
+        await $(`#query`).click();
+        await $(`#execQuery`).click();
+        await openWikiTab();
+        // Shows the received text in case of failure
+        await expect($(`#consoleWiki`)).toBeDisplayed();
+        await expect($(`#consoleWiki`)).toHaveText(expect.stringContaining(`chart=${mapChart}`));
     });
 
     it('test200_special_Flintl_T1', async () => {

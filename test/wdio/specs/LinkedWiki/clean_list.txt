@@ -74,6 +74,7 @@ Template:Test45 page template2
 Template:Test45 page template3
 Test46 page
 Template:Test46 page template1
+Data:Test47 page
 
 Data:Test301
 Module:Test301

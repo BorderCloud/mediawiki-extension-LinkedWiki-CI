@@ -327,7 +327,7 @@
       "id": "62e484ca-d3b1-4ece-ba4f-2370e5c5b35f",
       "comment": "check table 0 triple",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[1]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[1]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }, {
@@ -413,7 +413,7 @@
       "id": "51bc365f-7d51-41b5-8432-1eab03e3ef13",
       "comment": "check table 0 triple",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[1]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[1]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }, {
@@ -506,12 +506,12 @@
       "id": "1b1e665b-52be-4b3e-9567-edf1a3953f71",
       "comment": "",
       "command": "verifyElementNotPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/caption/div/span/a",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/caption/div/span/a",
       "targets": [
         ["linkText=test", "linkText"],
         ["css=.external", "css:finder"],
         ["xpath=//a[contains(text(),'test')]", "xpath:link"],
-        ["xpath=//div[@id='mw-content-text']/div/table/caption/div/span/a", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/caption/div/span/a", "xpath:idRelative"],
         ["xpath=//a[@href='http://serverdev-mediawiki1.localdomain/wiki/Test301_page']", "xpath:href"],
         ["xpath=//span/a", "xpath:position"],
         ["xpath=//a[contains(.,'test')]", "xpath:innerText"]
@@ -748,7 +748,7 @@
       "id": "015ea169-cd03-4b7e-a1f3-11d5eb639443",
       "comment": "check table 1 triple",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[2]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[2]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }, {
@@ -758,7 +758,7 @@
       "target": "xpath=//td[contains(.,'dataC')]",
       "targets": [
         ["css=tbody td:nth-child(2)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr/td[2]", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr/td[2]", "xpath:idRelative"],
         ["xpath=//td[2]", "xpath:position"],
         ["xpath=//td[contains(.,'dataC')]", "xpath:innerText"]
       ],
@@ -777,7 +777,7 @@
       "target": "xpath=//td[contains(.,'dataC')]",
       "targets": [
         ["css=tbody td:nth-child(2)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr/td[2]", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr/td[2]", "xpath:idRelative"],
         ["xpath=//td[2]", "xpath:position"],
         ["xpath=//td[contains(.,'dataC')]", "xpath:innerText"]
       ],
@@ -803,7 +803,7 @@
       "target": "xpath=//td[contains(.,'dataC')]",
       "targets": [
         ["css=tbody > tr:nth-child(3) > td", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr[3]/td", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[3]/td", "xpath:idRelative"],
         ["xpath=//tr[3]/td", "xpath:position"],
         ["xpath=//td[contains(.,'dataC')]", "xpath:innerText"]
       ],
@@ -983,7 +983,7 @@
       "target": "xpath=//td[contains(.,'dataB')]",
       "targets": [
         ["css=tbody > tr:nth-child(2) > td", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr[2]/td", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[2]/td", "xpath:idRelative"],
         ["xpath=//td", "xpath:position"],
         ["xpath=//td[contains(.,'dataAA')]", "xpath:innerText"]
       ],
@@ -1002,7 +1002,7 @@
       "target": "xpath=//td[contains(.,'dataB')]",
       "targets": [
         ["css=tbody td:nth-child(2)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr/td[2]", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr/td[2]", "xpath:idRelative"],
         ["xpath=//td[2]", "xpath:position"],
         ["xpath=//td[contains(.,'dataC')]", "xpath:innerText"]
       ],
@@ -1044,7 +1044,7 @@
       "id": "cde70724-844a-4023-903a-039f497eb38d",
       "comment": "check table 1 triple",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[2]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[2]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }, {
@@ -1054,7 +1054,7 @@
       "target": "xpath=//td[contains(.,'dataA')]",
       "targets": [
         ["css=tbody td:nth-child(2)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr/td[2]", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr/td[2]", "xpath:idRelative"],
         ["xpath=//td[2]", "xpath:position"],
         ["xpath=//td[contains(.,'dataC')]", "xpath:innerText"]
       ],
@@ -1189,7 +1189,7 @@
       "id": "385a287b-5c09-4389-afbc-94407ad238d4",
       "comment": "check table 2 triple",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[3]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[3]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }, {
@@ -1199,7 +1199,7 @@
       "target": "xpath=//td[contains(.,'dataD')]",
       "targets": [
         ["css=tbody td:nth-child(2)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr/td[2]", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr/td[2]", "xpath:idRelative"],
         ["xpath=//td[2]", "xpath:position"],
         ["xpath=//td[contains(.,'dataC')]", "xpath:innerText"]
       ],
@@ -1225,7 +1225,7 @@
       "target": "xpath=//td[contains(.,'dataD')]",
       "targets": [
         ["css=tbody > tr:nth-child(3) > td", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr[3]/td", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[3]/td", "xpath:idRelative"],
         ["xpath=//tr[3]/td", "xpath:position"],
         ["xpath=//td[contains(.,'dataC')]", "xpath:innerText"]
       ],
@@ -1320,7 +1320,7 @@
       "id": "e575c69c-e82e-4a8e-81b6-069e96308585",
       "comment": "check table 1 triple",
       "command": "waitForElementPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[2]/td[contains(.,'Duration of query')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[2]/td[contains(.,'Duration of query')]",
       "targets": [],
       "value": "30000"
     }, {
@@ -1330,7 +1330,7 @@
       "target": "xpath=//td[contains(.,'dataB')]",
       "targets": [
         ["css=tbody td:nth-child(2)", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr/td[2]", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr/td[2]", "xpath:idRelative"],
         ["xpath=//td[2]", "xpath:position"],
         ["xpath=//td[contains(.,'dataC')]", "xpath:innerText"]
       ],
@@ -1349,7 +1349,7 @@
       "target": "xpath=//td[contains(.,'dataB')]",
       "targets": [
         ["css=tbody > tr:nth-child(3) > td", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr[3]/td", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[3]/td", "xpath:idRelative"],
         ["xpath=//tr[3]/td", "xpath:position"],
         ["xpath=//td[contains(.,'dataC')]", "xpath:innerText"]
       ],
@@ -1361,7 +1361,7 @@
       "target": "xpath=//td[contains(.,'dataD')]",
       "targets": [
         ["css=tbody > tr:nth-child(3) > td", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr[3]/td", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[3]/td", "xpath:idRelative"],
         ["xpath=//tr[3]/td", "xpath:position"],
         ["xpath=//td[contains(.,'dataC')]", "xpath:innerText"]
       ],
@@ -1377,10 +1377,10 @@
       "id": "75d40d0d-1e1d-43e3-bed0-4d1bd349ec03",
       "comment": "",
       "command": "verifyElementNotPresent",
-      "target": "xpath=//div[@id='mw-content-text']/div/table/tbody/tr[3]/td[contains(.,'dataC')]",
+      "target": "xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[3]/td[contains(.,'dataC')]",
       "targets": [
         ["css=tbody > tr:nth-child(3) > td", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/table/tbody/tr[3]/td", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/table/tbody/tr[3]/td", "xpath:idRelative"],
         ["xpath=//tr[3]/td", "xpath:position"],
         ["xpath=//td[contains(.,'dataD')]", "xpath:innerText"]
       ],
@@ -1461,7 +1461,7 @@
       "target": "css=p",
       "targets": [
         ["css=p", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/p", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/p", "xpath:idRelative"],
         ["xpath=//p", "xpath:position"],
         ["xpath=//p[contains(.,'Sorry, the SPARQL server sent an error. (see details with parameter log=2)')]", "xpath:innerText"]
       ],
@@ -1473,7 +1473,7 @@
       "target": "xpath=//p[contains(.,'Sorry, the SPARQL server sent an error. (see details with parameter log=2)')]",
       "targets": [
         ["css=p", "css:finder"],
-        ["xpath=//div[@id='mw-content-text']/div/p", "xpath:idRelative"],
+        ["xpath=//div[@id='mw-content-text']/div/section/p", "xpath:idRelative"],
         ["xpath=//p", "xpath:position"],
         ["xpath=//p[contains(.,'Sorry, the SPARQL server sent an error. (see details with parameter log=2)')]", "xpath:innerText"]
       ],

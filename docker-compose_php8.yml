@@ -3,7 +3,7 @@ services:
 #todo insert option --cgroupns=host
 
 # docker run --privileged --cgroupns=host -tid \
-# --name  instance1.rockylinux-apache-php-mariadb-rdfunit \
+# --name  instance1.rockylinux-apache-php-mariadb-pyshacl \
 # -h serverdev-mediawiki1.localdomain \
 # --network mediawiki-ci --ip 172.19.0.2 \
 # --add-host serverdev-mediawiki2.localdomain:172.19.0.3 \
@@ -19,12 +19,13 @@ services:
 # --env-file '.env' \
 # --env XDEBUG_CONFIG='${XDEBUG_CONFIG}' \
 # --env TERM='xterm' \
-# bordercloud/rockylinux-apache-php-mariadb-rdfunit
+# bordercloud/rockylinux-apache-php-mariadb-pyshacl
         
   mediawiki-private:
-    image: bordercloud/rockylinux-apache-php8-mariadb-rdfunit
+    # image: bordercloud/rockylinux-apache-php8-mariadb-pyshacl
+    image: rockylinux-apache-php8-mariadb-pyshacl
     hostname: serverdev-mediawiki1.localdomain
-    container_name: instance1.rockylinux-apache-php-mariadb-rdfunit
+    container_name: instance1.rockylinux-apache-php-mariadb-pyshacl
     privileged: true
     cgroup: host
     networks:
@@ -49,7 +50,7 @@ services:
       TERM: 'xterm'
 
 # docker run --privileged --cgroupns=host -tid \
-# --name  instance1.rockylinux-apache-php-mariadb-rdfunit \
+# --name  instance1.rockylinux-apache-php-mariadb-pyshacl \
 # -h serverdev-mediawiki2.localdomain \
 # --network mediawiki-ci --ip 172.19.0.3 \
 # --add-host serverdev-mediawiki1.localdomain:172.19.0.2 \
@@ -65,12 +66,13 @@ services:
 # --env-file '.env' \
 # --env XDEBUG_CONFIG='${XDEBUG_CONFIG}' \
 # --env TERM='xterm' \
-# bordercloud/rockylinux-apache-php-mariadb-rdfunit
+# bordercloud/rockylinux-apache-php-mariadb-pyshacl
 
   mediawiki-public:
-    image: bordercloud/rockylinux-apache-php8-mariadb-rdfunit
+    # image: bordercloud/rockylinux-apache-php8-mariadb-pyshacl
+    image: rockylinux-apache-php8-mariadb-pyshacl
     hostname: serverdev-mediawiki2.localdomain
-    container_name: instance2.rockylinux-apache-php-mariadb-rdfunit
+    container_name: instance2.rockylinux-apache-php-mariadb-pyshacl
     privileged: true
     cgroup: host
     networks:
@@ -95,19 +97,29 @@ services:
       TERM: 'xterm'
 
   database-mediawiki-private:
-    image: bordercloud/rockylinux-virtuoso7
+    # image: bordercloud/rockylinux-virtuoso7
+    image: rockylinux-virtuoso7
+    build: 
+       dockerfile: docker/rockylinux-virtuoso7/dockerfile
     hostname: database-test1.localdomain
     container_name: instance1.rockylinux-virtuoso7
     privileged: true
+    cgroup: host
+    volumes:
+      - "/sys/fs/cgroup:/sys/fs/cgroup:rw"
     networks:
       mediawiki-ci:
         ipv4_address: 172.19.0.4
         
   database-mediawiki-public:
-    image: bordercloud/rockylinux-virtuoso7
+    # image: bordercloud/rockylinux-virtuoso7
+    image: rockylinux-virtuoso7
     hostname: database-test2.localdomain
     container_name: instance2.rockylinux-virtuoso7
     privileged: true
+    cgroup: host
+    volumes:
+      - "/sys/fs/cgroup:/sys/fs/cgroup:rw"
     networks:
       mediawiki-ci:
         ipv4_address: 172.19.0.5

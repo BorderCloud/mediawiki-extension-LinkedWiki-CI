@@ -1,18 +1,18 @@
 ### Build
 ```
-docker build -f docker/rockylinux-apache-php8-mariadb-rdfunit/Dockerfile  -t rockylinux-apache-php8-mariadb-rdfunit . 
+docker build -f docker/rockylinux-apache-php8-mariadb-pyshacl/Dockerfile  -t rockylinux-apache-php8-mariadb-pyshacl . 
 ```
 
 ### Build without cache
 ```
-docker build  --rm --no-cache -f docker/rockylinux-apache-php8-mariadb-rdfunit/Dockerfile  -t rockylinux-apache-php8-mariadb-rdfunit . 
+docker build  --rm --no-cache -f docker/rockylinux-apache-php8-mariadb-pyshacl/Dockerfile  -t rockylinux-apache-php8-mariadb-pyshacl . 
 ```
 
 ### Run
 ```
 docker run --privileged --cgroupns=host -tid \
-        --name  instance.rockylinux-apache-php-mariadb-rdfunit \
-        -h rockylinux-apache-php-mariadb-rdfunit \
+        --name  instance.rockylinux-apache-php-mariadb-pyshacl \
+        -h rockylinux-apache-php-mariadb-pyshacl \
         -v "/sys/fs/cgroup:/sys/fs/cgroup:rw" \
         -v "$PWD/servers/mediawiki1:/var/www/mediawiki:rw" \
          -v "$PWD/servers/mediawiki1/vhost.conf:/etc/httpd/conf.d/vhost.conf:ro" \
@@ -20,34 +20,40 @@ docker run --privileged --cgroupns=host -tid \
          -v "$PWD/coverage/tools:/coverage/tools:ro" \
          -v "$PWD/coverage/mediawiki1/log:/coverage/log" \
          -v "$PWD/coverage/mediawiki1/report:/coverage/report" \
-        rockylinux-apache-php8-mariadb-rdfunit
+        rockylinux-apache-php8-mariadb-pyshacl
 ```
 
 ### Stop the container
 ```
-docker stop instance.rockylinux-apache-php-mariadb-rdfunit
+docker stop instance.rockylinux-apache-php-mariadb-pyshacl
 ```
 
 ### Start the container
 ```
-docker start instance.rockylinux-apache-php-mariadb-rdfunit
+docker start instance.rockylinux-apache-php-mariadb-pyshacl
 ```
 
 ### Delete the container
 ```
-docker rm instance.rockylinux-apache-php-mariadb-rdfunit
+docker rm instance.rockylinux-apache-php-mariadb-pyshacl
+```
+
+### Delete the image
+```
+docker images
+docker rmi rockylinux-apache-php8-mariadb-pyshacl
 ```
 
 ### Open the shell
 ```
-docker exec -it instance.rockylinux-apache-php-mariadb-rdfunit bash
+docker exec -it instance.rockylinux-apache-php-mariadb-pyshacl bash
 ```
 
 ### Enable and check the coverage
 
 ```
 # Enable the mode coverage in XDebug
-echo 'sed -i "s/;auto_prepend_file =/auto_prepend_file =/" /etc/php.ini && sed -i "s/;auto_append_file =/auto_append_file =/" /etc/php.ini && sed -i "s/xdebug.mode = off/xdebug.mode = coverage/" /etc/php.d/xdebug.ini && systemctl restart php-fpm'  | docker exec -i instance.rockylinux-apache-php-mariadb-rdfunit bash
+echo 'sed -i "s/;auto_prepend_file =/auto_prepend_file =/" /etc/php.ini && sed -i "s/;auto_append_file =/auto_append_file =/" /etc/php.ini && sed -i "s/xdebug.mode = off/xdebug.mode = coverage/" /etc/php.d/xdebug.ini && systemctl restart php-fpm'  | docker exec -i instance.rockylinux-apache-php-mariadb-pyshacl bash
 
 # Create a Web page
 echo "<?php phpinfo();" > ./servers/mediawiki1/htdocs/index.php

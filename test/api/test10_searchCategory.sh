@@ -11,17 +11,18 @@ CR=$(curl -S --get  \
 	--header "Accept-Language: en-us" \
 	--header "Connection: keep-alive" \
 	--compressed \
-	--data-urlencode "gacprefix=t" \
+	--data-urlencode "acprefix=t" \
 	--request "GET" "${WIKIAPI}?action=query&format=json&generator=allcategories")
 
 echo "$CR" | jq .
 
 STATUS=$(echo $CR | jq '.. | .title? | select(.)')
 
+# Category:Test doesn't exist, it's a wanted category
 if [[ $STATUS == *Category:Test* ]]; then
-	echo "Success"
-	echo "-----"
-else
 	echo "Unable to query"
 	exit 1
+else
+	echo "Success"
+	echo "-----"
 fi

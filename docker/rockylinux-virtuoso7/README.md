@@ -10,7 +10,11 @@ docker build  --rm --no-cache -f docker/rockylinux-virtuoso7/Dockerfile  -t rock
 
 ### Run
 ```
-docker run --privileged --name  instance.rockylinux-virtuoso7 \
+docker run -tid \
+--name  instance.rockylinux-virtuoso7 \
+        --privileged \
+        --cgroupns=host \
+        -v /sys/fs/cgroup:/sys/fs/cgroup:rw \
         -h rockylinux-virtuoso7 \
         -d rockylinux-virtuoso7
 ```
@@ -28,6 +32,12 @@ docker start instance.rockylinux-virtuoso7
 ### Delete the container
 ```
 docker rm instance.rockylinux-virtuoso7
+```
+
+### Delete the image
+```
+docker images
+docker rmi rockylinux-virtuoso7
 ```
 
 ### Open the shell

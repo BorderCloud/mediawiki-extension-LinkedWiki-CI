@@ -18,11 +18,11 @@ describe('Suite de tests convertis', function () {
         await MainPage.open(title);
         await EditPage.edit('page_test');
 
-        await expect($("//div[@id='mw-content-text']/div/p")).toHaveText('page_test');
+        await expect($("//div[@id='mw-content-text']/div/section/p")).toHaveText('page_test');
 
         await DataPage.open();
         await EditPage.edit('page_data-test');
-        await expect($("//div[@id='mw-content-text']/div/p")).toHaveText('page_data-test');
+        await expect($("//div[@id='mw-content-text']/div/section/p")).toHaveText('page_data-test');
         await MainPage.logout();
     });
 
@@ -42,7 +42,7 @@ describe('Suite de tests convertis', function () {
         }
         await EditPage.edit('page_userdata-test');
 
-        await expect($("//div[@id='mw-content-text']/div/p")).toHaveText('page_userdata-test');
+        await expect($("//div[@id='mw-content-text']/div/section/p")).toHaveText('page_userdata-test');
         await MainPage.logout();
     });
 
@@ -59,7 +59,7 @@ describe('Suite de tests convertis', function () {
         await MainPage.open(title);
         await EditPage.edit('page_test');
 
-        await expect($("//div[@id='mw-content-text']/div/p")).toHaveText('page_test');
+        await expect($("//div[@id='mw-content-text']/div/section/p")).toHaveText('page_test');
 
         await DataPage.open();
 
@@ -91,12 +91,12 @@ describe('Suite de tests convertis', function () {
         await MainPage.open(title);
         await EditPage.edit('page_test');
 
-        await expect($("//div[@id='mw-content-text']/div/p")).toHaveText('page_test');
+        await expect($("//div[@id='mw-content-text']/div/section/p")).toHaveText('page_test');
 
         await DataPage.open();
         await EditPage.edit('page_data-test');
 
-        await expect($("//div[@id='mw-content-text']/div/p")).toHaveText('page_data-test');
+        await expect($("//div[@id='mw-content-text']/div/section/p")).toHaveText('page_data-test');
         await MainPage.logout();
     });
 
@@ -115,7 +115,7 @@ describe('Suite de tests convertis', function () {
 
         await EditPage.edit('page_userdata-test');
 
-        await expect($("//div[@id='mw-content-text']/div/p")).toHaveText('page_userdata-test');
+        await expect($("//div[@id='mw-content-text']/div/section/p")).toHaveText('page_userdata-test');
         await MainPage.logout();
     });
 

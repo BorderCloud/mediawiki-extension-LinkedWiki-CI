@@ -18,12 +18,13 @@ $wgLinkedWikiConfigSPARQLServices["http://database-test1.localdomain/data"] = ar
 	"HTTPMethodForRead" => "POST",
 	"HTTPMethodForWrite" => "POST",
 	"lang" => "en",
-	"storageMethodClass" => "DatabaseTestDataMethod",
+	"storageMethodClass" => "MediaWiki\\Extension\\LinkedWiki\\DatabaseTestDataMethod",
 	"nameParameterRead" => "query",
 	"nameParameterWrite" => "update"
 );
 
 $wgLinkedWikiCheckRDFPage = true;
+$wgLinkedWikiNamespaceDataShow = true;
 
 #If you want to replace Wikidata by this SPARQL service, you need to add also this line:
 $wgLinkedWikiSPARQLServiceByDefault= "http://database-test1.localdomain/data";
@@ -43,6 +44,11 @@ $wgNetworkAuthSpecialUsers[] = 'NetworkAuthUser';
 
 
 $wgGroupPermissions['data']['delete'] = true;
+
+$wgCaptchaTriggers['edit'] = false;
+$wgCaptchaTriggers['create'] = false;
+$wgCaptchaTriggers['addurl'] = false;
+$wgCaptchaTriggers['createaccount'] = false;
 
 $wgJobRunRate = 0;
 error_reporting( E_ALL );

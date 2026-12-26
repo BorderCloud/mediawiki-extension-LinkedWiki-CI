@@ -3,7 +3,7 @@
 class ImportWikiConfig {
     async addWikiConfig(name, url, api, user, keyuser) {
         await $('a=Preferences').click();
-        await $('//span[contains(.,"Targeted wikis")]').click();
+        await $('//div/span[contains(.,"Targeted wikis")]').click();
         await $('//fieldset[@id="mw-prefsection-pushall-pushall-preference-targets"]/fieldset/div/div/div/div/span/span/button/span[2]').click();
 
         await $("#ooui-3").setValue(name);
