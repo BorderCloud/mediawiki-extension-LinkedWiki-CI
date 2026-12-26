@@ -33,10 +33,10 @@ jobs:
             sudo apt-get install -y git-review
             chmod +x deployMediawiki.sh
             chmod +x deploy2Mediawiki.sh
-            ./deployMediawiki.sh REL1_44 servers/mediawiki1/htdocs 
+            ./deployMediawiki.sh REL1_47 servers/mediawiki1/htdocs 
             cp -R  servers/mediawiki1/htdocs servers/mediawiki2/htdocs
-            ./deploy2Mediawiki.sh REL1_44 servers/mediawiki1/htdocs 
-            ./deploy2Mediawiki.sh REL1_44 servers/mediawiki2/htdocs 
+            ./deploy2Mediawiki.sh REL1_47 servers/mediawiki1/htdocs 
+            ./deploy2Mediawiki.sh REL1_47 servers/mediawiki2/htdocs 
             
       #- name: Check the code of PushAll
         #working-directory: ./servers/mediawiki1/htdocs/w/extensions/PushAll
@@ -56,22 +56,24 @@ jobs:
             sleep 30
       - name: Install instances of Mediawiki
         run: |
-            cat ./mariadb_secure.sh | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash
-            cat ./mariadb_secure.sh | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash
+            cat ./mariadb_secure.sh | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
+            cat ./mariadb_secure.sh | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
 
-            echo 'php /var/www/mediawiki/htdocs/w/maintenance/install.php --dbname=wikidb --dbserver="localhost" --installdbuser=root --installdbpass=dockerpass --dbuser=root --dbpass=dockerpass --skins=Vector --server="http://serverdev-mediawiki1.localdomain" --scriptpath=/w --lang=en --pass=dockerpass --confpath="/tmp" "Wiki" "Admin"' | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash
-            echo 'php /var/www/mediawiki/htdocs/w/maintenance/install.php --dbname=wikidb --dbserver="localhost" --installdbuser=root --installdbpass=dockerpass --dbuser=root --dbpass=dockerpass --skins=Vector --server="http://serverdev-mediawiki2.localdomain" --scriptpath=/w --lang=en --pass=dockerpass --confpath="/tmp" "Wiki" "Admin"' | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash
+            echo 'php /var/www/mediawiki/htdocs/w/maintenance/install.php --dbname=wikidb --dbserver="localhost" --installdbuser=root --installdbpass=dockerpass --dbuser=root --dbpass=dockerpass --skins=Vector --server="http://serverdev-mediawiki1.localdomain" --scriptpath=/w --lang=en --pass=dockerpass --confpath="/tmp" "Wiki" "Admin"' | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
+            echo 'php /var/www/mediawiki/htdocs/w/maintenance/install.php --dbname=wikidb --dbserver="localhost" --installdbuser=root --installdbpass=dockerpass --dbuser=root --dbpass=dockerpass --skins=Vector --server="http://serverdev-mediawiki2.localdomain" --scriptpath=/w --lang=en --pass=dockerpass --confpath="/tmp" "Wiki" "Admin"' | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
 
-            echo 'cat /tmp/LocalSettings.php'  | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash > ./servers/mediawiki1/htdocs/w/LocalSettings_generate.php 
+            echo 'cat /tmp/LocalSettings.php'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash > ./servers/mediawiki1/htdocs/w/LocalSettings_generate.php 
             sed -i 's/wgDefaultSkin = "vector-2022"/wgDefaultSkin = "vector"/g' ./servers/mediawiki1/htdocs/w/LocalSettings_generate.php
+            sed -i 's/\$wgCacheDirectory = "\$IP\/cache";/\$wgCacheDirectory = "\/tmp\/cache";/g' ./servers/mediawiki1/htdocs/w/LocalSettings_generate.php
             cat ./servers/mediawiki1/htdocs/w/LocalSettings_generate.php >> ./servers/mediawiki1/htdocs/w/LocalSettings.php
             cat ./config/wiki.php >> ./servers/mediawiki1/htdocs/w/LocalSettings.php
             cat ./config/wiki_private.php >> ./servers/mediawiki1/htdocs/w/LocalSettings.php
             cat ./config/extensions.php >> ./servers/mediawiki1/htdocs/w/LocalSettings.php
             cat ./config/linkedwiki_mediawiki1.php >> ./servers/mediawiki1/htdocs/w/LocalSettings.php
 
-            echo 'cat /tmp/LocalSettings.php'  | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash > ./servers/mediawiki2/htdocs/w/LocalSettings_generate.php
+            echo 'cat /tmp/LocalSettings.php'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash > ./servers/mediawiki2/htdocs/w/LocalSettings_generate.php
             sed -i 's/wgDefaultSkin = "vector-2022"/wgDefaultSkin = "vector"/g' ./servers/mediawiki2/htdocs/w/LocalSettings_generate.php
+            sed -i 's/\$wgCacheDirectory = "\$IP\/cache";/\$wgCacheDirectory = "\/tmp\/cache";/g' ./servers/mediawiki2/htdocs/w/LocalSettings_generate.php
             cat ./servers/mediawiki2/htdocs/w/LocalSettings_generate.php >> ./servers/mediawiki2/htdocs/w/LocalSettings.php
             cat ./config/wiki.php >> ./servers/mediawiki2/htdocs/w/LocalSettings.php
             cat ./config/wiki_public.php >> ./servers/mediawiki2/htdocs/w/LocalSettings.php
@@ -79,19 +81,19 @@ jobs:
             cat ./config/linkedwiki_mediawiki2.php >> ./servers/mediawiki2/htdocs/w/LocalSettings.php
             
             echo "Create folder images"
-            echo 'cp /var/www/mediawiki/htdocs/w/images /var/www/mediawiki-images -R -p ; mkdir -p /var/www/mediawiki-images/deleted ; chown apache:apache /var/www/mediawiki-images -R' | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash
-            echo 'cp /var/www/mediawiki/htdocs/w/images /var/www/mediawiki-images -R -p ; mkdir -p /var/www/mediawiki-images/deleted ; chown apache:apache /var/www/mediawiki-images -R' | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash
+            echo 'cp /var/www/mediawiki/htdocs/w/images /var/www/mediawiki-images -R -p ; mkdir -p /var/www/mediawiki-images/deleted ; chown apache:apache /var/www/mediawiki-images -R' | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
+            echo 'cp /var/www/mediawiki/htdocs/w/images /var/www/mediawiki-images -R -p ; mkdir -p /var/www/mediawiki-images/deleted ; chown apache:apache /var/www/mediawiki-images -R' | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
 
-            echo 'php /var/www/mediawiki/htdocs/w/maintenance/update.php --quick' | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash
-            echo 'php /var/www/mediawiki/htdocs/w/maintenance/update.php --quick' | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash
+            echo 'php /var/www/mediawiki/htdocs/w/maintenance/update.php --quick' | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
+            echo 'php /var/www/mediawiki/htdocs/w/maintenance/update.php --quick' | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
             
             cat ./config/sparql_grantPrivate.sql  | docker exec -i instance1.rockylinux-virtuoso7 isql 1111 dba dba
             cat ./config/sparql_grantPublic.sql  | docker exec -i instance2.rockylinux-virtuoso7 isql 1111 dba dba
             
       - name: Enable the coverage mode in XDebug
         run: |
-            echo 'sed -i "s/;auto_prepend_file =/auto_prepend_file =/" /etc/php.ini && sed -i "s/;auto_append_file =/auto_append_file =/" /etc/php.ini && sed -i "s/xdebug.mode = off/xdebug.mode = coverage/" /etc/php.d/xdebug.ini && systemctl restart php-fpm && chown apache:apache /coverage/log -R && chmod -R o+r /coverage/log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash
-            echo 'sed -i "s/;auto_prepend_file =/auto_prepend_file =/" /etc/php.ini && sed -i "s/;auto_append_file =/auto_append_file =/" /etc/php.ini && sed -i "s/xdebug.mode = off/xdebug.mode = coverage/" /etc/php.d/xdebug.ini && systemctl restart php-fpm && chown apache:apache /coverage/log -R && chmod -R o+r /coverage/log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash
+            echo 'sed -i "s/;auto_prepend_file =/auto_prepend_file =/" /etc/php.ini && sed -i "s/;auto_append_file =/auto_append_file =/" /etc/php.ini && sed -i "s/xdebug.mode = off/xdebug.mode = coverage/" /etc/php.d/xdebug.ini && systemctl restart php-fpm && chown apache:apache /coverage/log -R && chmod -R o+r /coverage/log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
+            echo 'sed -i "s/;auto_prepend_file =/auto_prepend_file =/" /etc/php.ini && sed -i "s/;auto_append_file =/auto_append_file =/" /etc/php.ini && sed -i "s/xdebug.mode = off/xdebug.mode = coverage/" /etc/php.d/xdebug.ini && systemctl restart php-fpm && chown apache:apache /coverage/log -R && chmod -R o+r /coverage/log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
             
       - name: Add hosts to /etc/hosts
         run: |
@@ -112,10 +114,10 @@ jobs:
       - name: Clean log and report
         run: |
             chmod +x ./coverage/tools/cleanReport.sh
-            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash
-            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash
-            echo 'truncate -s 0 /var/log/php-fpm/www-error.log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash
-            echo 'truncate -s 0 /var/log/php-fpm/www-error.log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash
+            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
+            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
+            echo 'truncate -s 0 /var/log/php-fpm/www-error.log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
+            echo 'truncate -s 0 /var/log/php-fpm/www-error.log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
             mkdir -p ./coverage/log
             mkdir -p ./coverage/report
             rm -rf ./coverage/log/*
@@ -132,12 +134,12 @@ jobs:
         working-directory: ./test/wdio
         run: |
             _BROWSER=chrome npx wdio run wdio.create_users.js
-            echo 'php /var/www/mediawiki/htdocs/w/maintenance/createBotPassword.php --grants basic,createeditmovepage,editdata,delete,editpage,uploadeditmovefile,uploadfile,highvolume --appid mediawiki1 UserData ff38s9u4feh07vjs2s6t88dh2pv5cfgv' | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash
+            echo 'php /var/www/mediawiki/htdocs/w/maintenance/createBotPassword.php --grants basic,createeditmovepage,editdata,delete,editpage,uploadeditmovefile,uploadfile,highvolume --appid mediawiki1 UserData ff38s9u4feh07vjs2s6t88dh2pv5cfgv' | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
 
       - name: Clean log before new tests
         run: |
-            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash
-            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash
+            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
+            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
             rm -rf ./coverage/log/*
           
       - name: Check Mediawiki API for the PushAll extension
@@ -173,14 +175,14 @@ jobs:
             
       - name: Check the coverage of tests for PushAll extension
         run: |
-            echo 'chmod -R o+r /coverage/log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash
-            echo 'chmod -R o+r /coverage/log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash
+            echo 'chmod -R o+r /coverage/log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
+            echo 'chmod -R o+r /coverage/log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
             php coverage/tools/createGlobalReportForPushAll.php
             
       - name: Clean log before new tests
         run: |
-            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash
-            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash
+            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
+            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
             rm -rf ./coverage/log/*
             
       - name: Check the code of LinkedWiki extension
@@ -202,22 +204,22 @@ jobs:
             ./clean_mediawiki1.sh
             cd ../..
             _BROWSER=chrome npx wdio wdio.linkedwiki.js  --spec suite_tests_job.js
-            echo 'curl -iL -H "Accept: text/turtle" http://serverdev-mediawiki1.localdomain/wiki/Data:Test301'  | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash
+            echo 'curl -iL -H "Accept: text/turtle" http://serverdev-mediawiki1.localdomain/wiki/Data:Test301'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
             cd ./specs/LinkedWiki
             ./clean_mediawiki1.sh
           
       - name: Check the coverage of tests for LinkedWiki extension
         run: |
-            echo 'chmod -R o+r /coverage/log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash
-            echo 'chmod -R o+r /coverage/log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash
+            echo 'chmod -R o+r /coverage/log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
+            echo 'chmod -R o+r /coverage/log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
             php coverage/tools/createGlobalReportForLinkedWiki.php
           
       # - name: Check errors
       #   run: |
-      #       echo 'cat /var/log/php-fpm/www-error.log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash > m1_www-error.log
-      #       echo 'cat /var/log/php-fpm/www-error.log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash > m2_www-error.log
-      #       echo 'ls /var/log/php-fpm'  | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash > ls.txt
-      #       echo 'ls /var/log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash >> ls.txt
+      #       echo 'cat /var/log/php-fpm/www-error.log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash > m1_www-error.log
+      #       echo 'cat /var/log/php-fpm/www-error.log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash > m2_www-error.log
+      #       echo 'ls /var/log/php-fpm'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash > ls.txt
+      #       echo 'ls /var/log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash >> ls.txt
       #       cat ls.txt
       #       cat m1_www-error.log
       #       cat m2_www-error.log
@@ -230,10 +232,10 @@ jobs:
       - name: Check logs 1
         if: always()
         run: |
-            echo 'cat /var/log/php-fpm/www-error.log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-rdfunit bash > m1_www-error.log
+            echo 'cat /var/log/php-fpm/www-error.log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash > m1_www-error.log
             cat m1_www-error.log
       - name: Check logs 2
         if: always()
         run: |
-            echo 'cat /var/log/php-fpm/www-error.log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-rdfunit bash > m2_www-error.log
+            echo 'cat /var/log/php-fpm/www-error.log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash > m2_www-error.log
             cat m2_www-error.log
