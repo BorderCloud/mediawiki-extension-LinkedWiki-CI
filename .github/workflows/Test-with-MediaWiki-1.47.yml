@@ -151,7 +151,7 @@ jobs:
       - name: Execute the test suite of LinkedWiki extension
         working-directory: ./test/wdio
         run: |
-            cd ./test/wdio/specs/LinkedWiki
+            cd ./specs/LinkedWiki
             chmod +x clean_mediawiki1.sh
             ./clean_mediawiki1.sh
             cd ../..
