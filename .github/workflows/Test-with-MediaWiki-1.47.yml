@@ -1,4 +1,4 @@
-name: Test with MediaWiki 1.44
+name: Test with MediaWiki 1.47
 on:
   workflow_run:
     workflows: ["MediaWiki 1.47 trigger"]
