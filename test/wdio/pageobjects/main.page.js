@@ -30,6 +30,7 @@ class MainPage {
     }
 
     async edit() {
+        await $('#ca-edit span').waitForExist({ timeout: 60000 });
         await $('#ca-edit span').click();
     }
 }
