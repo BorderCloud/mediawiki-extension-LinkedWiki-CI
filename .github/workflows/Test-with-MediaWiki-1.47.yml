@@ -54,6 +54,7 @@ jobs:
         run: |
             docker compose -f docker-compose_php8.yml  up -d 
             sleep 30
+                        
       - name: Install instances of Mediawiki
         run: |
             cat ./mariadb_secure.sh | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
@@ -97,6 +98,7 @@ jobs:
             
       - name: Add hosts to /etc/hosts
         run: |
+          sudo printf "\n172.19.0.4      database-test1.localdomain\n172.19.0.5      database-test2.localdomain\n172.19.0.2      serverdev-mediawiki1.localdomain\n172.19.0.3      serverdev-mediawiki2.localdomain\n" | sudo tee -a /etc/hosts
           # Problem about a timeout before the tests
           echo '172.19.0.2 serverdev-mediawiki1.localdomain' | sudo tee -a /etc/hosts
           echo '172.19.0.3 serverdev-mediawiki2.localdomain' | sudo tee -a /etc/hosts
@@ -114,20 +116,18 @@ jobs:
       - name: Clean log and report
         run: |
             chmod +x ./coverage/tools/cleanReport.sh
+            mkdir -p ./coverage/log
+            mkdir -p ./coverage/report
             echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
             echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
             echo 'truncate -s 0 /var/log/php-fpm/www-error.log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
             echo 'truncate -s 0 /var/log/php-fpm/www-error.log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
-            mkdir -p ./coverage/log
-            mkdir -p ./coverage/report
             rm -rf ./coverage/log/*
             rm -rf ./coverage/report/*
         
       - name: Check Selenium
         working-directory: ./test/wdio
         run: |
-            wget http://serverdev-mediawiki1.localdomain/
-            wget http://serverdev-mediawiki2.localdomain/
             _BROWSER=chrome npx wdio wdio.check_selenium.js
             
       - name: Init wiki users
@@ -141,12 +141,50 @@ jobs:
             echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
             echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
             rm -rf ./coverage/log/*
+            
+      - name: Check the code of LinkedWiki extension
+        working-directory: ./servers/mediawiki1/htdocs/w/extensions/LinkedWiki
+        run: |
+            composer test
+            yarn test
+            
+      - name: Execute the test suite of LinkedWiki extension
+        working-directory: ./test/wdio
+        run: |
+            cd ./test/wdio/specs/LinkedWiki
+            chmod +x clean_mediawiki1.sh
+            ./clean_mediawiki1.sh
+            cd ../..
+            _BROWSER=chrome npx wdio wdio.namespacedata.js
+            cd ./specs/LinkedWiki
+            chmod +x clean_mediawiki1.sh
+            ./clean_mediawiki1.sh
+            cd ../..
+            _BROWSER=chrome npx wdio wdio.linkedwiki.js  --spec suite_tests_page.js
+            cd ./specs/LinkedWiki
+            ./clean_mediawiki1.sh
+            cd ../..
+            _BROWSER=chrome npx wdio wdio.linkedwiki.js  --spec suite_tests_job.js
+            echo 'curl -iL -H "Accept: text/turtle" http://serverdev-mediawiki1.localdomain/wiki/Data:Test301'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
+            cd ./specs/LinkedWiki
+            ./clean_mediawiki1.sh
+          
+      - name: Check the coverage of tests for LinkedWiki extension
+        run: |
+            echo 'chmod -R o+r /coverage/log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
+            echo 'chmod -R o+r /coverage/log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
+            php coverage/tools/createGlobalReportForLinkedWiki.php
+          
+      - name: Clean log before new tests
+        run: |
+            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
+            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
+            rm -rf ./coverage/log/*
           
       - name: Check Mediawiki API for the PushAll extension
         working-directory: ./test/api
         run: |
             chmod +x *.sh
-            sudo printf "\n172.19.0.4      database-test1.localdomain\n172.19.0.5      database-test2.localdomain\n172.19.0.2      serverdev-mediawiki1.localdomain\n172.19.0.3      serverdev-mediawiki2.localdomain\n" | sudo tee -a /etc/hosts
             ./test01_login.sh 
             ./test02_edit.sh 
             ./test03_upload.sh 
@@ -179,41 +217,7 @@ jobs:
             echo 'chmod -R o+r /coverage/log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
             php coverage/tools/createGlobalReportForPushAll.php
             
-      - name: Clean log before new tests
-        run: |
-            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
-            echo '/coverage/tools/cleanReport.sh'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
-            rm -rf ./coverage/log/*
-            
-      - name: Check the code of LinkedWiki extension
-        working-directory: ./servers/mediawiki1/htdocs/w/extensions/LinkedWiki
-        run: |
-            composer test
-            yarn test
-            
-      - name: Execute the test suite of LinkedWiki extension
-        working-directory: ./test/wdio
-        run: |
-            _BROWSER=chrome npx wdio wdio.namespacedata.js
-            cd ./specs/LinkedWiki
-            chmod +x clean_mediawiki1.sh
-            ./clean_mediawiki1.sh
-            cd ../..
-            _BROWSER=chrome npx wdio wdio.linkedwiki.js  --spec suite_tests_page.js
-            cd ./specs/LinkedWiki
-            ./clean_mediawiki1.sh
-            cd ../..
-            _BROWSER=chrome npx wdio wdio.linkedwiki.js  --spec suite_tests_job.js
-            echo 'curl -iL -H "Accept: text/turtle" http://serverdev-mediawiki1.localdomain/wiki/Data:Test301'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
-            cd ./specs/LinkedWiki
-            ./clean_mediawiki1.sh
-          
-      - name: Check the coverage of tests for LinkedWiki extension
-        run: |
-            echo 'chmod -R o+r /coverage/log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash
-            echo 'chmod -R o+r /coverage/log'  | docker exec -i instance2.rockylinux-apache-php-mariadb-pyshacl bash
-            php coverage/tools/createGlobalReportForLinkedWiki.php
-          
+
       # - name: Check errors
       #   run: |
       #       echo 'cat /var/log/php-fpm/www-error.log'  | docker exec -i instance1.rockylinux-apache-php-mariadb-pyshacl bash > m1_www-error.log

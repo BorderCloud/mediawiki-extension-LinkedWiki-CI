@@ -21,7 +21,6 @@ wfLoadExtension( 'ParserFunctions' );
 wfLoadExtension( 'PdfHandler' );
 wfLoadExtension( 'Poem' );
 wfLoadExtension( 'PushAll' );
-wfLoadExtension( 'Renameuser' );
 wfLoadExtension( 'Scribunto' );
 wfLoadExtension( 'SpamBlacklist' );
 wfLoadExtension( 'SyntaxHighlight_GeSHi' );

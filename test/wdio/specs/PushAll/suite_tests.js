@@ -153,11 +153,20 @@ describe('Mediawiki Test Suite', function () {
                 return (await $('tr:nth-child(2) .pushallButton').getText()) === 'Push completed';
             }, { timeout: 60000 });
         } catch (e) {
-           // Try again
-            await browser.$('tr:nth-child(2) .pushallButton').click();
-            await browser.waitUntil(async function () {
-                return (await $('tr:nth-child(2) .pushallButton').getText()) === 'Push completed';
-            }, { timeout: 60000 });
+            try {
+            // Try again
+                await browser.$('tr:nth-child(2) .pushallButton').click();
+                await browser.waitUntil(async function () {
+                    return (await $('tr:nth-child(2) .pushallButton').getText()) === 'Push completed';
+                }, { timeout: 60000 });
+
+            } catch (e) {
+            // Try again
+                await browser.$('tr:nth-child(2) .pushallButton').click();
+                await browser.waitUntil(async function () {
+                    return (await $('tr:nth-child(2) .pushallButton').getText()) === 'Push completed';
+                }, { timeout: 60000 });
+            }
         }
 
 
